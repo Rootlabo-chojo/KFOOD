@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>워크칩 급여 · 변경점 (개발 전달용)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Pretendard Variable", Pretendard, sans-serif; color: #333D4B; background: #E5E8EB; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 297mm; height: 210mm; padding: 13mm 15mm 11mm; background: #fff; margin: 0 auto 8mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+@media print { body { background: #fff; } .page { margin: 0; } }
+.eb { font-size: 9.5pt; font-weight: 700; color: #0A65E8; margin-bottom: 1.5mm; }
+h1 { margin: 0 0 1.5mm; font-size: 19pt; line-height: 1.3; color: #191F28; letter-spacing: -0.03em; }
+.d { margin: 0 0 5mm; font-size: 10pt; color: #6B7684; }
+h2 { margin: 0 0 2.5mm; font-size: 11.5pt; color: #191F28; }
+.foot { position: absolute; left: 15mm; right: 15mm; bottom: 5.5mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: #B0B8C1; }
+.g { display: grid; gap: 6mm; align-items: start; }
+figure { margin: 0; } figcaption { font-size: 8.5pt; font-weight: 700; color: #6B7684; margin-bottom: 1.2mm; } figcaption.new { color: #0A65E8; }
+figure img { display: block; width: 100%; border-radius: 2.5mm; border: .3mm solid #E5E8EB; }
+img.mob { width: auto; height: 118mm; }
+img.mob.s { height: 98mm; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+th { text-align: left; font-size: 8pt; color: #8B95A1; font-weight: 600; padding: 1.8mm 2.5mm; background: #F9FAFB; }
+td { padding: 1.9mm 2.5mm; border-top: .3mm solid #F2F4F6; vertical-align: top; line-height: 1.45; }
+td:first-child { font-weight: 600; color: #191F28; white-space: nowrap; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 7.8pt; background: #F2F4F6; padding: .2mm 1.2mm; border-radius: 1mm; color: #4E5968; }
+.tag { display: inline-block; font-size: 7.5pt; font-weight: 700; padding: .3mm 1.8mm; border-radius: 1.2mm; background: #EAF2FE; color: #0A65E8; }
+.tag.ch { background: #FFF5E0; color: #E08F00; } .tag.no { background: #F2F4F6; color: #6B7684; } .tag.ok { background: #E6F7EF; color: #0F9D6B; }
+ol.c { margin: 0; padding: 0; list-style: none; counter-reset: c; font-size: 9pt; line-height: 1.5; }
+ol.c li { counter-increment: c; position: relative; padding: 0 0 2.2mm 6.5mm; }
+ol.c li::before { content: counter(c); position: absolute; left: 0; top: .4mm; width: 4.4mm; height: 4.4mm; border-radius: 50%; background: #0A65E8; color: #fff; font-size: 7.3pt; font-weight: 700; display: grid; place-items: center; }
+ol.c b { color: #191F28; }
+.note { margin-top: auto; padding: 3mm 4.5mm; border-radius: 2.5mm; background: #F2F4F6; font-size: 8.6pt; color: #4E5968; line-height: 1.5; }
+.cover { justify-content: center; padding-left: 26mm; }
+.cover h1 { font-size: 32pt; margin-bottom: 4mm; } .cover p { font-size: 12.5pt; color: #6B7684; margin: 0; }
+.meta { margin-top: 14mm; display: grid; grid-template-columns: 34mm 1fr; row-gap: 2.4mm; font-size: 10.5pt; }
+.meta span:nth-child(odd) { color: #8B95A1; } .meta span:nth-child(even) { color: #191F28; font-weight: 600; }
+.box { padding: 3.5mm 4.5mm; border-radius: 2.5mm; background: #EAF2FE; font-size: 9pt; line-height: 1.55; color: #333D4B; }
+.box b { color: #191F28; }
+.chk td:nth-child(3) { white-space: nowrap; font-weight: 700; color: #0F9D6B; }
+.chk td.w { color: #E08F00; }
+</style></head><body><div id="doc"></div>
+<script>
+const A = 'assets/review/after/', L = 'assets/review/payroll/';
+let n = 0; const foot = (t) => `<div class="foot"><span>워크칩 급여 · 변경점 (개발 전달용) · 2026.12.03 · ${t}</span><span>${++n}</span></div>`;
+const fig = (src, cap, cls = '', nw = true) => `<figure><figcaption class="${nw ? 'new' : ''}">${cap}</figcaption><img class="${cls}" src="${src}"></figure>`;
+const P = [];
+P.push(`<section class="page cover"><div class="eb">개발 전달용 · 변경점 정리</div><h1>급여 · 월별 정산<br>자동 확정 + 매니저 앱</h1><p>사업자 대시보드의 급여(Beta)에 자동 확정을 더하고, 매니저가 앱에서 월별 정산을 보고 · 고치고 · 확정하게 했습니다.</p>
+  <div class="meta"><span>작성일</span><span>2026년 12월 3일</span><span>대상</span><span>admin.workchip.co.kr › 급여 · app.workchip.co.kr › 전체 (매니저)</span><span>시안</span><span>/admin/#/payroll · /app/#/payroll (매니저로 보기)</span><span>기준 화면</span><span>운영 대시보드 급여 Beta (2026.12.03, 화면 확인만 · 저장 안 함)</span></div>
+  <div class="note" style="margin-top:12mm;max-width:210mm">"지금" 캡처는 운영 화면이고 구성원 이름 · 사진은 가렸어요. 시안의 사람 · 시급 · 금액은 예시 데이터예요. 대시보드와 앱 시안은 같은 데이터를 써서, 한쪽에서 확정하면 다른 쪽에도 바로 보여요(같은 브라우저 탭 기준).</div></section>`);
+P.push(`<section class="page"><div class="eb">1 · 요약</div><h1>어디가 바뀌나요</h1><p class="d">대시보드는 계산 설정에 카드 하나가 늘고, 월별 정산에 확정 상태 안내가 붙어요. 앱은 매니저에게만 급여 화면이 새로 생겨요.</p>
+  <table><tr><th>서비스</th><th>위치</th><th>구분</th><th>내용</th><th>보이는 사람</th></tr>
+  <tr><td>대시보드</td><td>급여 › 계산 설정 › <b>월별 정산 확정</b></td><td><span class="tag">신규</span></td><td>자동 확정 켜기/끄기 · 매월 N일(1–28일 · 말일) 00:01 · 한국 시간(Asia/Seoul) 기준 · 다음 자동 확정 미리 보기 · 확인 필요 있으면 미루기 · 확정 알림</td><td>소유자 · 관리자</td></tr>
+  <tr><td>대시보드</td><td>급여 › 월별 정산 · 상단 안내 띠</td><td><span class="tag">신규</span></td><td>미확정: "12월 5일 (토) 00:01에 자동으로 확정돼요" / 확정: 확정 시각 · 자동·수동 · 확정 취소 / 자동 꺼짐: 직접 확정 안내</td><td>소유자 · 관리자</td></tr>
+  <tr><td>대시보드</td><td>급여 › 월별 정산 · "이 달 확정"</td><td><span class="tag ch">변경</span></td><td>확정 확인 창(인원 · 금액 · 확인 필요 · 시급 없음 경고) · 확정 후 상태 배지 "확정" · 날짜 수정 · 시급 잠금 · 끝나지 않은 달은 버튼 비활성</td><td>소유자 · 관리자</td></tr>
+  <tr><td>대시보드</td><td>급여 › 월별 정산 · 사람 상세</td><td><span class="tag no">유지</span></td><td>운영과 같은 구성(시급 저장 · 실제/인정/지급액 · 날짜별 수정: 계획대로 · 실제 인정 · 직접 입력 · 이 날 제외) + "계산 규칙대로 되돌리기", 고친 날 표시(✎)</td><td>소유자 · 관리자</td></tr>
+  <tr><td>앱</td><td>전체 › 매니저 메뉴 › <b>급여 · 월별 정산</b></td><td><span class="tag">신규</span></td><td>메뉴 줄 + 오른쪽에 이번 정산 상태("11월 미확정")</td><td>매니저만</td></tr>
+  <tr><td>앱</td><td>/payroll (새 화면)</td><td><span class="tag">신규</span></td><td>월 이동 · 내 권한 그룹 칩 · 지급액 요약 · 확정 상태 · 상태 필터 · 사람 목록 · 아래 고정 "N월 급여 확정하기"</td><td>매니저만</td></tr>
+  <tr><td>앱</td><td>사람 시트 · 날짜 수정 시트 · 확정 시트</td><td><span class="tag">신규</span></td><td>시급 수정 · 날짜별 기록 · 확인 필요 필터 · 날짜 탭 → 인정 시간 정하기 · 확정 확인</td><td>매니저만</td></tr>
+  <tr><td>앱</td><td>계산 설정</td><td><span class="tag no">없음</span></td><td>앱에는 넣지 않아요(관리자 전용). 화면 아래 "계산 방법은 사업자 대시보드에서 정해요" 안내만</td><td>—</td></tr></table>
+  ${foot('요약')}</section>`);
+P.push(`<section class="page"><div class="eb">2 · 대시보드 › 급여 › 계산 설정</div><h1>새 카드 · 월별 정산 확정 (자동 확정)</h1>
+  <div class="g" style="grid-template-columns:1fr 1.05fr">${fig(A + 'p-admin-auto.jpg', '시안 · 계산 설정 맨 아래 새 카드 (날짜를 10일로 바꾼 상태)')}
+  <div><table><tr><th>요소</th><th>UI</th><th>값 · 기본값</th></tr>
+    <tr><td>자동 확정</td><td>스위치 (꺼지면 아래 묶음 전체 숨김)</td><td>켜짐</td></tr>
+    <tr><td>확정 날짜</td><td>문장형: 매월 <code>[select]</code> <b>00:01</b>에 지난달 급여를 확정</td><td>1일–28일 · 말일 (29–31일은 없는 달이 있어 "말일"로 대신) · 기본 5일</td></tr>
+    <tr><td>확정 시각</td><td>고정 글자(고를 수 없음)</td><td>00:01</td></tr>
+    <tr><td>시간대</td><td>지구 아이콘 + 한 줄 안내</td><td>회사 정보 › 시간대 (기본 Asia/Seoul, UTC+9)</td></tr>
+    <tr><td>다음 자동 확정</td><td>파란 띠 · 날짜를 바꾸면 바로 다시 계산</td><td>예: 12월 5일 (토) 00:01 · 11월분</td></tr>
+    <tr><td>확인 필요 있으면 미루기</td><td>스위치</td><td>켜짐 · 퇴근 기록 없음 등 확인 필요가 1건이라도 있으면 확정하지 않고 알림</td></tr>
+    <tr><td>확정되면 알림</td><td>스위치</td><td>켜짐 · 소유자 · 관리자 · 해당 그룹 매니저 앱 푸시</td></tr></table>
+  <div class="box" style="margin-top:4mm"><b>동작 규칙</b><br>① <code>N월분</code>은 <code>N+1월 autoDay일 00:01 (회사 시간대)</code>에 확정 · 말일은 그 달 마지막 날<br>② 이미 수동 확정한 달은 건너뜀 · 확정 취소한 달은 다음 실행 때 다시 대상<br>③ 미루기가 켜져 있고 확인 필요가 있으면 확정 안 함 → 알림 "확인 필요 N건 때문에 확정을 미뤘어요" · 다음 날 00:01 다시 시도(제안)<br>④ 설정 저장은 확정하지 않은 달에만 영향 · 저장 토스트 "매월 5일 00:01에 자동 확정돼요"</div></div></div>
+  ${foot('계산 설정 · 자동 확정')}</section>`);
+P.push(`<section class="page"><div class="eb">3 · 대시보드 › 급여 › 월별 정산</div><h1>확정 상태를 위에서 바로 알 수 있게</h1>
+  <div class="g" style="grid-template-columns:1fr 1fr">${fig(L + 'live-month.jpg', '지금 배포본', '', false)}${fig(A + 'p-admin-month.jpg', '시안 · 11월 (미확정 · 자동 확정 예정)')}</div>
+  <div class="g" style="grid-template-columns:1fr 1fr;margin-top:4mm"><table><tr><th>안내 띠 상태</th><th>문구 · 동작</th></tr>
+    <tr><td>미확정 · 자동 켜짐</td><td>파랑 · 타이머 아이콘 · "{날짜} 00:01에 자동으로 확정돼요" + "한국 시간 기준 · 매월 N일" (+ 확인 필요가 있고 미루기 켜짐이면 주황 "확인 필요 N건이 남아 있으면 미뤄요") · 오른쪽 "설정" → 계산 설정 탭</td></tr>
+    <tr><td>미확정 · 자동 꺼짐</td><td>회색 · "자동 확정이 꺼져 있어요 · 달이 끝나면 직접 확정해 주세요" · "켜기"</td></tr>
+    <tr><td>확정</td><td>초록 · "N월 급여를 확정했어요" · 확정 시각 · 자동/수동 · 누가 · "확정 취소"</td></tr></table>
+  <ol class="c"><li><b>"이 달 확정"</b> — 끝나지 않은 달은 비활성(툴팁 "달이 끝나야 확정할 수 있어요"), 확정한 달은 "확정됨" 비활성</li>
+    <li><b>확정 확인 창</b> — 인원 · 지급액 합계 · 확인 필요/시급 없음 인원 경고 · "확정하면 이 달 기록은 고칠 수 없어요"</li>
+    <li><b>확정 후</b> — 상태 배지 모두 "확정"(초록), 요약 카드 "확정 지급액", 사람 상세에서 시급 입력 · 수정 버튼 숨김</li>
+    <li><b>필터 · 검색</b> — 운영과 같이 근무지 · 그룹 · 이름 찾기 · 상태 칩(전체 · 계산됨 · 확인 필요 · 시급 없음) 유지</li></ol></div>
+  ${foot('월별 정산')}</section>`);
+P.push(`<section class="page"><div class="eb">4 · 대시보드 › 급여 › 사람 상세</div><h1>날짜별 수정은 운영과 같은 4가지 + 되돌리기</h1>
+  <div class="g" style="grid-template-columns:1fr 1fr">${fig(L + 'live-edit.jpg', '지금 배포본 · 날짜 아래로 펼쳐지는 선택', '', false)}${fig(A + 'p-admin-edit.jpg', '시안 · 같은 선택을 팝오버로 + 되돌리기')}</div>
+  <ol class="c" style="margin-top:4mm;columns:2;column-gap:10mm"><li><b>선택지</b> — 계획대로 N시간 · 실제 N시간 인정 · 직접 입력 · 이 날 제외 (운영과 같음). 고친 날엔 "계산 규칙대로 되돌리기" 추가</li>
+    <li><b>고친 날 표시</b> — 메모 줄에 파란 "✎ 계획대로 인정 / 직접 입력 6시간 / 이 날 제외"</li>
+    <li><b>확인 필요 날</b> — 퇴근 기록 없음은 빨간 글자 + 줄 배경 옅은 주황, "확인 필요" 칩으로 모아 보기</li>
+    <li><b>직접 입력</b> — 시간 스테퍼 + 0분/30분 (계산 단위가 30분일 때). 단위가 바뀌면 분 선택지도 단위에 맞춤(제안)</li>
+    <li><b>시급</b> — 숫자만 · 천 단위 쉼표 · 바뀌었을 때만 저장 버튼 활성</li>
+    <li><b>운영과 다른 점</b> — 펼침 대신 팝오버로 바꿔 줄 높이가 흔들리지 않게 했어요. 운영 방식(펼침) 그대로 둬도 됩니다</li></ol>
+  ${foot('사람 상세')}</section>`);
+P.push(`<section class="page"><div class="eb">5 · 앱 › 전체 › 급여 (매니저 전용)</div><h1>진입 · 권한 · 목록 화면</h1>
+  <div class="g" style="grid-template-columns:auto auto auto 1fr">${fig(A + 'p-app-more.jpg', '전체 › 매니저 메뉴', 'mob')}${fig(A + 'p-app-list-390.jpg', '급여 · 11월 (390px)', 'mob')}${fig(A + 'p-app-done.jpg', '확정한 뒤', 'mob')}
+  <ol class="c"><li><b>진입</b> — 전체 탭 "매니저 메뉴" 묶음 맨 아래 <b>급여 · 월별 정산</b>(오른쪽 회색 "11월 미확정"). 아이콘은 컬러 세트 결의 nav-payroll(카드 + 금화) 새로 그림</li>
+    <li><b>권한</b> — 직원 역할은 메뉴가 없고 주소(/payroll)로 와도 홈으로 돌아가요. 매니저는 <b>승인 권한 있는 그룹</b>의 아르바이트만(예시: 성수점 · 고잔점, 구월점은 안 보임)</li>
+    <li><b>상단</b> — ‹ 뒤로 · "급여" · 월 이동 알약(‹ 11월 ›). 그룹 칩(내 그룹 전체 · 그룹별) 40px</li>
+    <li><b>요약 카드</b> — 파란 카드 가운데 정렬: "2026년 11월 · 예상/확정 지급액" · 큰 금액 44px · 대상 · 인정 시간 · 확인 필요(주황 점)</li>
+    <li><b>확정 상태 줄</b> — 미확정 "12.5 (토) 00:01 자동 확정 · 한국 시간 기준" / 진행 중인 달 "아직 정산 중이에요" / 확정 초록 "확정했어요 · 시각 · 누가"</li>
+    <li><b>목록</b> — 상태 칩(전체 · 확인 필요 · 시급 없음) · 줄 68px: 아바타 · 이름 + 그룹 태그 · "14일 · 인정 81시간 30분 · 시급 13,000" · 오른쪽 금액 + 상태 배지</li>
+    <li><b>아래 고정 버튼</b> — 탭바 바로 위 "11월 급여 확정하기"(56px). 진행 중인 달은 비활성 "달이 끝나면 확정할 수 있어요", 확정한 달은 숨김</li></ol></div>
+  ${foot('앱 · 목록')}</section>`);
+P.push(`<section class="page"><div class="eb">6 · 앱 › 급여 · 사람 · 날짜 수정 · 확정</div><h1>아래에서 올라오는 시트 3단계</h1>
+  <div class="g" style="grid-template-columns:repeat(4,auto) 1fr">${fig(A + 'p-app-person.jpg', '사람 시트', 'mob s')}${fig(A + 'p-app-edit.jpg', '날짜 수정', 'mob s')}${fig(A + 'p-app-edit2.jpg', '직접 입력', 'mob s')}${fig(A + 'p-app-confirm.jpg', '확정 확인', 'mob s')}
+  <ol class="c"><li><b>사람 시트</b> — 제목 "송하린 · 11월" · 시급 입력(52px, 오른쪽 정렬, 저장) · 실제/인정/지급액 3칸 · 전체/확인 필요 칩 · 날짜 줄</li>
+    <li><b>날짜 줄</b> — 줄 전체가 버튼(64px): 날짜 칸(확인 필요는 주황) · 출퇴근 시각(없으면 빨간 "퇴근 기록 없음") · 계획 + 메모 · 오른쪽 인정 시간 + "수정 ›"</li>
+    <li><b>날짜 수정 시트</b> — 계획 · 기록 한 줄 · 선택 카드 5개(계산 규칙대로 · 계획대로 · 실제 인정 · 직접 입력 · 이 날 제외) · 직접 입력이면 시간 스테퍼 + 0/30분 · 저장</li>
+    <li><b>확정 시트</b> — 캐릭터 · "11월 급여를 확정할까요?" · 그룹 · 인원 · 금액 · 확인 필요/시급 없음 경고 · 취소 1 : 확정 2</li>
+    <li><b>확정 후</b> — 시급 · 수정 잠금, 시트 아래 "확정한 달은 고칠 수 없어요". 확정 취소는 대시보드에서만</li></ol></div>
+  ${foot('앱 · 시트')}</section>`);
+P.push(`<section class="page"><div class="eb">7 · 상태 · 규칙 · 데이터</div><h1>개발할 때 맞춰야 할 것</h1>
+  <div class="g" style="grid-template-columns:1fr 1fr"><div><h2>상태 배지 (대시보드 · 앱 같음)</h2><table><tr><th>상태</th><th>조건</th><th>배지</th></tr>
+    <tr><td>계산됨</td><td>시급 있음 · 확인 필요 0</td><td><span class="tag">파랑</span></td></tr><tr><td>확인 필요</td><td>퇴근 기록 없음 등 1건 이상 (고치면 사라짐)</td><td><span class="tag ch">주황</span></td></tr>
+    <tr><td>시급 없음</td><td>시급 미입력 · 지급액 "—"</td><td><span class="tag" style="background:#FDECEC;color:#E2454B">빨강</span></td></tr><tr><td>확정</td><td>그 달 확정됨 (모두 이 배지)</td><td><span class="tag ok">초록</span></td></tr></table>
+    <h2 style="margin-top:5mm">권한</h2><table><tr><th>역할</th><th>보기</th><th>날짜 수정 · 시급</th><th>확정</th><th>확정 취소 · 계산 설정</th></tr>
+    <tr><td>소유자 · 관리자</td><td>전체</td><td>○</td><td>○</td><td>○ (대시보드)</td></tr><tr><td>매니저 (앱)</td><td>승인 권한 그룹만</td><td>○</td><td>○ 내 그룹 범위</td><td>×</td></tr><tr><td>직원</td><td>×</td><td>×</td><td>×</td><td>×</td></tr></table></div>
+  <div><h2>제안 데이터 · API</h2><table><tr><th>항목</th><th>내용</th></tr>
+    <tr><td>설정</td><td><code>payroll_settings.auto_confirm {enabled, day: 1–28|"last", hold_if_check, notify}</code> · 시각은 00:01 고정, 시간대는 <code>company.timezone</code></td></tr>
+    <tr><td>확정</td><td><code>payroll_months {company, month, confirmed_at, confirmed_by(user|"auto"), scope(group ids|null)}</code></td></tr>
+    <tr><td>스케줄러</td><td>매일 00:01 (회사 시간대별) 실행 → 오늘이 autoDay인 회사의 지난달 미확정 건 확정 · 미루기 조건이면 알림만</td></tr>
+    <tr><td>날짜 수정</td><td><code>payroll_overrides {member, date, kind: plan|actual|manual|skip, minutes?, by, at}</code> · 확정된 달은 409</td></tr>
+    <tr><td>앱</td><td><code>GET /payroll?month=2026-11&groups=mine</code> · <code>POST /payroll/confirm</code> · <code>PUT /payroll/override</code> · <code>PUT /members/:id/wage</code></td></tr></table>
+  <div class="box" style="margin-top:4mm"><b>매니저 확정 범위 (정해 주세요)</b> — 시안은 매니저가 확정하면 그 달 전체가 확정돼요. 그룹마다 따로 확정할지(scope), 매니저 확정은 "확정 요청"으로만 할지 정책 결정이 필요해요.</div></div></div>
+  ${foot('상태 · 규칙')}</section>`);
+P.push(`<section class="page"><div class="eb">8 · 모바일 최적화 검토</div><h1>앱 급여 화면 점검 결과</h1><p class="d">휴대폰 크기(390 × 844, 360 × 844)에서 실제로 눌러 확인했어요.</p>
+  <div class="g" style="grid-template-columns:1fr auto"><table class="chk"><tr><th>항목</th><th>기준</th><th>결과</th><th>메모</th></tr>
+    <tr><td>가로 넘침</td><td>화면 폭보다 넓어지지 않기</td><td>통과</td><td>390 · 360px 모두 scrollWidth = 화면 폭, 시트 안도 같음</td></tr>
+    <tr><td>누르는 크기</td><td>버튼 · 줄 40px 이상</td><td>통과</td><td>그룹 칩 34 → 40px로 키움 · 목록 줄 68px · 날짜 줄 64px · 고정 버튼 56px</td></tr>
+    <tr><td>한 손 조작</td><td>주요 행동은 화면 아래</td><td>통과</td><td>확정 버튼은 탭바 위 고정, 수정 · 저장은 시트 아래 고정</td></tr>
+    <tr><td>긴 글자</td><td>이름 · 시급 줄이 넘치면 말줄임</td><td>통과</td><td>금액 · 배지는 줄어들지 않게 고정 폭</td></tr>
+    <tr><td>숫자</td><td>같은 자리에 정렬</td><td>통과</td><td>금액 · 시간은 고정폭 숫자(tabular-nums)</td></tr>
+    <tr><td>숫자 입력</td><td>숫자 키패드</td><td>통과</td><td>시급 inputmode="numeric" · 천 단위 쉼표 자동</td></tr>
+    <tr><td>가리는 것</td><td>고정 버튼이 목록을 덮지 않기</td><td>통과</td><td>본문 아래 여백 168px · 버튼 뒤 그라데이션</td></tr>
+    <tr><td>안전 영역</td><td>홈 인디케이터 겹침 없음</td><td>통과</td><td>탭바 · 버튼 env(safe-area-inset-bottom) 반영</td></tr>
+    <tr><td>상태 구분</td><td>색만으로 구분하지 않기</td><td>통과</td><td>배지에 글자, 확인 필요 날은 글자 + 배경</td></tr>
+    <tr><td>표 대신</td><td>모바일에서 넓은 표 쓰지 않기</td><td>통과</td><td>대시보드 8열 표 → 앱은 줄 목록 + 사람 시트</td></tr>
+    <tr><td>남은 과제</td><td>—</td><td class="w">제안</td><td>사람이 많을 때(30명+) 목록 이름 검색 · 금액순 정렬 추가 권장</td></tr></table>
+    ${fig(A + 'p-app-list-360.jpg', '360px 폭', 'mob s')}</div>
+  ${foot('모바일 검토')}</section>`);
+document.getElementById('doc').innerHTML = P.join('');
+</script></body></html>

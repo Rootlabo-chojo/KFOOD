@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>워크칩 출퇴근 시간 표시 · 변경점 (개발 전달용)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Pretendard Variable", Pretendard, sans-serif; color: #333D4B; background: #E5E8EB; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 297mm; height: 210mm; padding: 13mm 15mm 11mm; background: #fff; margin: 0 auto 8mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+@media print { body { background: #fff; } .page { margin: 0; } }
+.eb { font-size: 9.5pt; font-weight: 700; color: #0A65E8; margin-bottom: 1.5mm; }
+h1 { margin: 0 0 1.5mm; font-size: 19pt; line-height: 1.3; color: #191F28; letter-spacing: -0.03em; }
+.d { margin: 0 0 5mm; font-size: 10pt; color: #6B7684; }
+h2 { margin: 0 0 2.5mm; font-size: 11.5pt; color: #191F28; }
+.foot { position: absolute; left: 15mm; right: 15mm; bottom: 5.5mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: #B0B8C1; }
+.g { display: grid; gap: 6mm; align-items: start; }
+figure { margin: 0; } figcaption { font-size: 8.5pt; font-weight: 700; color: #6B7684; margin-bottom: 1.2mm; } figcaption.new { color: #0A65E8; }
+figure img { display: block; width: 100%; border-radius: 2.5mm; border: .3mm solid #E5E8EB; }
+img.mob { width: auto; height: 118mm; }
+img.mob.s { height: 98mm; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+th { text-align: left; font-size: 8pt; color: #8B95A1; font-weight: 600; padding: 1.8mm 2.5mm; background: #F9FAFB; }
+td { padding: 1.9mm 2.5mm; border-top: .3mm solid #F2F4F6; vertical-align: top; line-height: 1.45; }
+td:first-child { font-weight: 600; color: #191F28; white-space: nowrap; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 7.8pt; background: #F2F4F6; padding: .2mm 1.2mm; border-radius: 1mm; color: #4E5968; }
+.tag { display: inline-block; font-size: 7.5pt; font-weight: 700; padding: .3mm 1.8mm; border-radius: 1.2mm; background: #EAF2FE; color: #0A65E8; }
+.tag.ch { background: #FFF5E0; color: #E08F00; } .tag.no { background: #F2F4F6; color: #6B7684; } .tag.ok { background: #E6F7EF; color: #0F9D6B; }
+ol.c { margin: 0; padding: 0; list-style: none; counter-reset: c; font-size: 9pt; line-height: 1.5; }
+ol.c li { counter-increment: c; position: relative; padding: 0 0 2.2mm 6.5mm; }
+ol.c li::before { content: counter(c); position: absolute; left: 0; top: .4mm; width: 4.4mm; height: 4.4mm; border-radius: 50%; background: #0A65E8; color: #fff; font-size: 7.3pt; font-weight: 700; display: grid; place-items: center; }
+ol.c b { color: #191F28; }
+.note { margin-top: auto; padding: 3mm 4.5mm; border-radius: 2.5mm; background: #F2F4F6; font-size: 8.6pt; color: #4E5968; line-height: 1.5; }
+.cover { justify-content: center; padding-left: 26mm; }
+.cover h1 { font-size: 32pt; margin-bottom: 4mm; } .cover p { font-size: 12.5pt; color: #6B7684; margin: 0; }
+.meta { margin-top: 14mm; display: grid; grid-template-columns: 34mm 1fr; row-gap: 2.4mm; font-size: 10.5pt; }
+.meta span:nth-child(odd) { color: #8B95A1; } .meta span:nth-child(even) { color: #191F28; font-weight: 600; }
+.box { padding: 3.5mm 4.5mm; border-radius: 2.5mm; background: #EAF2FE; font-size: 9pt; line-height: 1.55; color: #333D4B; }
+.box b { color: #191F28; }
+.chk td:nth-child(3) { white-space: nowrap; font-weight: 700; color: #0F9D6B; }
+.chk td.w { color: #E08F00; }
+img.mob.s { height: 92mm; }
+</style></head><body><div id="doc"></div>
+</head><body><div id="doc"></div>
+<script>
+const L = 'assets/review/2026-12-03/punch/';
+let n = 0; const foot = (t) => `<div class="foot"><span>워크칩 출퇴근 시간 표시 · 변경점 (개발 전달용) · 2026.12.03 추가 · ${t}</span><span>${++n}</span></div>`;
+const fig = (src, cap, cls = '', nw = true) => `<figure><figcaption class="${nw ? 'new' : ''}">${cap}</figcaption><img class="${cls}" src="${src}"></figure>`;
+const P = [];
+P.push(`<section class="page cover"><div class="eb">개발 전달용 · 변경점 정리 · 2026.12.03 추가</div><h1>직원 앱 출퇴근 시간 표시<br>스케줄 기준 규칙 + 회사 설정</h1><p>근로자에게는 스케줄 기준으로 정리된 시각을, 관리자에게는 실제로 찍은 시각을 보여 줍니다. 어느 쪽으로 보여 줄지는 회사가 출퇴근 › 설정에서 정해요.</p>
+  <div class="meta"><span>작성일</span><span>2026년 12월 3일 (같은 날 급여 · UI/UX 검수에 이어 추가)</span><span>대상</span><span>admin.workchip.co.kr › 출퇴근 (현황 · 설정) · 홈 · app.workchip.co.kr › 홈 · 근태</span><span>시안</span><span>/admin/#/attendance (설정 탭) · /app/#/home · /app/#/attendance</span><span>공통 규칙</span><span>assets/punch-rule.js (대시보드 · 앱이 같은 함수를 씀)</span></div>
+  <div class="note" style="margin-top:12mm;max-width:215mm">저장되는 값은 언제나 <b>실제로 찍은 시각</b>이에요. 바뀌는 것은 직원 앱에 <b>보여 주는 값</b>뿐이라 근태 판정 · 급여 계산 · 내보내기는 그대로예요. 화면의 사람 · 시각은 모두 예시 데이터예요.</div></section>`);
+
+P.push(`<section class="page"><div class="eb">1 · 요약</div><h1>어디가 바뀌나요</h1><p class="d">대시보드는 설정 카드 하나와 현황 표기가 바뀌고, 앱은 시각을 보여 주는 모든 곳이 같은 규칙을 따라요.</p>
+  <table><tr><th>서비스</th><th>위치</th><th>구분</th><th>내용</th></tr>
+  <tr><td>대시보드</td><td>출퇴근 › 설정 › <b>직원 앱 출퇴근 시간 표시</b></td><td><span class="tag">신규</span></td><td>스케줄 기준으로 보여주기(기본) / 찍은 시각 그대로 보여주기 · 예시 4가지로 관리자 화면과 직원 앱 값을 바로 비교 · 지각 · 조퇴 허용 시간과 함께 저장</td></tr>
+  <tr><td>대시보드</td><td>출퇴근 › 현황 표 (일별)</td><td><span class="tag ch">변경</span></td><td>출근 · 퇴근 칸에 <b>찍은 시각 + 판정 메모</b>(정시 8분 전 · 지각 12분 · 조퇴 5시간 30분 · 예정 없는 출근) · 퇴근 칸이 항상 비어 있던 것 수정 · 근무 시간 실제 계산 · "퇴근" 상태 칩 추가</td></tr>
+  <tr><td>대시보드</td><td>출퇴근 › 사람 상세</td><td><span class="tag ch">변경</span></td><td>오늘 기록에 퇴근 줄 추가 · 판정 메모 · 새 묶음 <b>"직원 앱에는 이렇게 보여요"</b> + 표시 설정 바로가기</td></tr>
+  <tr><td>대시보드</td><td>홈 · KPI · 특이사항 · 근태 이상</td><td><span class="tag ch">변경</span></td><td>고정 숫자(1/9명 · 지각 0건 등) → 구성원 기록으로 계산해 화면끼리 숫자가 맞게</td></tr>
+  <tr><td>앱</td><td>홈 · 캐릭터 카드 · 오늘 기록 줄</td><td><span class="tag ch">변경</span></td><td>규칙대로 시각 표시 · 지각 · 조퇴 배지 · 스케줄 없는 날은 "출근 완료 / 퇴근 완료"</td></tr>
+  <tr><td>앱</td><td>출근 · 퇴근 인증 시트 · 완료 토스트</td><td><span class="tag ch">변경</span></td><td>"10:00 정상 출근했어요" / "10:12 출근 · 지각으로 기록했어요" / 스케줄 없음 "출근했어요" — 실제 시각을 드러내지 않음</td></tr>
+  <tr><td>앱</td><td>근태 탭 · 날짜 상세</td><td><span class="tag ch">변경</span></td><td>목록 · 상세 모두 규칙 적용 · <b>조퇴</b>도 확인 필요에 포함 · 근무 시간 = 보이는 시각 기준 · 안내 한 줄</td></tr>
+  <tr><td>앱</td><td>매니저 홈 · 내 근무 카드</td><td><span class="tag ch">변경</span></td><td>매니저 본인 기록도 직원 규칙 적용 (팀 현황 · 팀 근태는 관리자 화면이라 실제 시각 그대로)</td></tr></table>
+  ${foot('요약')}</section>`);
+
+P.push(`<section class="page"><div class="eb">2 · 표시 규칙 (근로자 기준)</div><h1>상황별로 무엇을 보여 주나요</h1><p class="d">예시 스케줄 10:00–19:00 · 휴게 1시간 · 지각 허용 5분 · 조퇴 허용 0분. 관리자 화면은 두 설정 모두 왼쪽 "찍은 시각" 그대로예요.</p>
+  <table><tr><th>상황</th><th>찍은 시각 (관리자)</th><th>판정</th><th>직원 앱 · 스케줄 기준 (기본)</th><th>직원 앱 · 그대로</th></tr>
+  <tr><td>스케줄 없음 · 출근</td><td>13:05</td><td>예정 없는 출근</td><td><b>출근 완료</b> (시각 없음) · 홈 "출근했어요"</td><td>13:05</td></tr>
+  <tr><td>스케줄 없음 · 퇴근</td><td>18:10</td><td>예정 없는 퇴근</td><td><b>퇴근 완료</b> (시각 · 근무 시간 없음)</td><td>18:10 · 5시간 5분</td></tr>
+  <tr><td>정시 전 출근</td><td>09:52</td><td>정상 (정시 8분 전)</td><td><b>10:00</b> · 정상 출근</td><td>09:52</td></tr>
+  <tr><td>허용 시간 안 늦음</td><td>10:03</td><td>정상 (허용 5분 안)</td><td><b>10:00</b> · 정상 출근</td><td>10:03</td></tr>
+  <tr><td>지각</td><td>10:12</td><td>지각 12분</td><td><b>10:12</b> · 지각 배지 (찍은 시각 그대로)</td><td>10:12</td></tr>
+  <tr><td>정시 퇴근</td><td>19:00</td><td>정상</td><td><b>19:00</b> · 정상 퇴근</td><td>19:00</td></tr>
+  <tr><td>정시 후 퇴근</td><td>19:24</td><td>정상 (정시 24분 후)</td><td><b>19:00</b> · 정상 퇴근 (스케줄 시각)</td><td>19:24</td></tr>
+  <tr><td>조퇴</td><td>17:30</td><td>조퇴 1시간 30분</td><td><b>17:30</b> · 조퇴 배지 (찍은 시각 그대로)</td><td>17:30</td></tr>
+  <tr><td>퇴근 누락</td><td>09:51 / —</td><td>퇴근 누락</td><td>출근 10:00 · "퇴근 기록 없음" · 확인 필요</td><td>09:51 · 퇴근 기록 없음</td></tr>
+  <tr><td>시차 출퇴근제</td><td>08:41</td><td>출근 가능 시간 안</td><td><b>08:41</b> (정해진 출근 시각이 없어 그대로)</td><td>08:41</td></tr></table>
+  <div class="box" style="margin-top:4mm"><b>근무 시간</b> — 직원 앱의 근무 시간은 <b>보이는 시각</b>으로 계산해요(10:00–19:00 → 8시간). 그래야 보이는 시각과 근무 시간이 서로 맞아요. 관리자 화면 · 급여는 실제 기록과 급여 › 계산 설정(실제 근무시간 / 스케줄 계획 시간)을 그대로 따라요.</div>
+  ${foot('표시 규칙')}</section>`);
+
+P.push(`<section class="page"><div class="eb">3 · 판정 로직 · 데이터</div><h1>개발 기준</h1>
+  <div class="g" style="grid-template-columns:1.15fr 1fr"><div>
+  <h2>판정 (실제 시각 기준 · 서버에서 한 번)</h2>
+  <table><tr><th>값</th><th>규칙</th></tr>
+    <tr><td>inSt</td><td>스케줄 없음 → <code>noplan</code> · <code>in − start &gt; lateGrace</code> → <code>late</code>(lateMin) · 그 밖 → <code>ok</code>(beforeMin = 정시보다 이른 분)</td></tr>
+    <tr><td>outSt</td><td>스케줄 없음 → <code>noplan</code> · <code>end − out &gt; earlyGrace</code> → <code>early</code>(earlyMin) · 그 밖 → <code>ok</code>(overMin)</td></tr>
+    <tr><td>밤샘 근무</td><td><code>end ≤ start</code>면 end + 24시간 · 퇴근 시각이 start − 6시간보다 이르면 다음 날로 봄</td></tr>
+    <tr><td>허용 시간</td><td>출퇴근 › 설정 › 판정 기준의 지각 · 조퇴 허용 시간(분). 허용 안이면 <b>정상</b>이라 스케줄 시각으로 보여요</td></tr></table>
+  <h2 style="margin-top:4mm">직원에게 보일 값</h2>
+  <table><tr><th>설정</th><th>출근</th><th>퇴근</th></tr>
+    <tr><td>plan (기본)</td><td>late면 찍은 시각, 아니면 <code>start</code> · 스케줄 없음 → 시각 없이 "출근 완료"</td><td>early면 찍은 시각, 아니면 <code>end</code> · 스케줄 없음 → "퇴근 완료"</td></tr>
+    <tr><td>all</td><td>찍은 시각</td><td>찍은 시각</td></tr></table></div>
+  <div><h2>회사 설정 (신규 필드)</h2>
+  <table><tr><th>필드</th><th>값</th></tr>
+    <tr><td><code>attendance.staffTimeView</code></td><td><code>plan</code> | <code>all</code> · 기본 <code>plan</code></td></tr>
+    <tr><td><code>attendance.lateGraceMin</code></td><td>기존 지각 허용 시간 (기본 5)</td></tr>
+    <tr><td><code>attendance.earlyGraceMin</code></td><td>기존 조퇴 허용 시간 (기본 0)</td></tr></table>
+  <h2 style="margin-top:4mm">API 응답 제안</h2>
+  <table><tr><th>대상</th><th>내용</th></tr>
+    <tr><td>관리자 · 매니저 팀</td><td><code>{in, out, inSt, outSt, lateMin, earlyMin}</code> 실제 시각</td></tr>
+    <tr><td>직원 본인</td><td><code>{display: {in, out, inTag, outTag, timeless, workMin}}</code> — <b>서버에서 계산해서 내려 주고</b>, 실제 시각은 내려 주지 않기(앱에서 숨겨도 응답에 남지 않게)</td></tr></table>
+  <div class="box" style="margin-top:4mm"><b>설정을 바꾸면</b> 지난 기록까지 바로 새 설정으로 보여요(저장값은 실제 시각이라 다시 계산만 함). 시안 함수: <code>PR.judge()</code> · <code>PR.staff()</code> · <code>PR.note()</code></div></div></div>
+  ${foot('판정 로직')}</section>`);
+
+P.push(`<section class="page"><div class="eb">4 · 대시보드 › 출퇴근 › 설정</div><h1>새 카드 · 직원 앱 출퇴근 시간 표시</h1>
+  <div class="g" style="grid-template-columns:1fr 1fr">${fig(L + 'admin-set-plan.jpg', 'PC · 스케줄 기준으로 보여주기 (기본)')}${fig(L + 'admin-set-all.jpg', 'PC · 찍은 시각 그대로 보여주기를 고른 상태')}</div>
+  <ol class="c" style="margin-top:4mm"><li><b>판정 기준과 자동 처리 사이</b>에 넣었어요. 위의 지각 · 조퇴 허용 시간을 바꾸면 아래 예시 표가 바로 다시 계산돼요.</li>
+    <li><b>예시 표</b> — 관리자 화면(검정 · 찍은 시각 + 판정 메모)과 직원 앱(파랑)을 한 줄에 비교. 모바일에서는 줄마다 위아래로 쌓여요.</li>
+    <li><b>저장</b> 토스트: "저장했어요 · 직원 앱에 스케줄 기준으로 보여요" / "… 찍은 시각 그대로 보여요"</li></ol>
+  ${foot('설정')}</section>`);
+
+P.push(`<section class="page"><div class="eb">5 · 대시보드 › 출퇴근 › 현황 · 홈</div><h1>관리자는 언제 출근 · 퇴근했는지 정확하게</h1>
+  <div class="g" style="grid-template-columns:1.55fr 1fr">${fig(L + 'admin-att-table.jpg', 'PC · 현황 표 (찍은 시각 + 판정 메모 · 지각 · 조퇴는 주황, 예정 없는 출근은 파랑)')}
+  <div>${fig(L + 'admin-att-sheet.jpg', '사람 상세 · 직원 앱에는 이렇게 보여요', 'mob s')}</div></div>
+  <div class="g" style="grid-template-columns:1.55fr 1fr;margin-top:3mm">${fig(L + 'admin-home-kpi.jpg', '홈 KPI · 기록으로 계산 (출근 4/9 · 근무 중 4 · 예정 없는 출근 1 · 지각 1)')}
+  <div class="note" style="margin:0">지난 시안은 홈 숫자가 고정값이라 현황 표 · 매니저 앱과 숫자가 달랐어요. 이번에 같은 데이터로 계산하게 바꿔 싱크를 맞췄어요.</div></div>
+  ${foot('현황 · 홈')}</section>`);
+
+P.push(`<section class="page"><div class="eb">6 · 직원 앱 › 홈</div><h1>상황별 홈 화면</h1><p class="d">캐릭터 카드 아래 문구와 "오늘 기록" 줄이 같은 규칙을 따라요. 시안에서는 카드 아래 점선 상자로 "오늘 스케줄 있음/없음"을 바꾸고, 인증 시트에서 찍을 시각을 골라 볼 수 있어요.</p>
+  <div class="g" style="grid-template-columns:repeat(5,1fr);gap:4mm">${fig(L + 'a-early-in-work.jpg', '정시 전 출근 09:52 → 10:00')}${fig(L + 'a-early-in-done.jpg', '정시 후 퇴근 19:24 → 19:00')}${fig(L + 'a-late-done.jpg', '지각 10:12 · 배지')}${fig(L + 'a-early-out-done.jpg', '10:03(허용 안) → 10:00 · 조퇴 17:30')}${fig(L + 'a-noplan-done.jpg', '스케줄 없음 · 출근 · 퇴근 완료')}</div>
+  ${foot('앱 홈')}</section>`);
+
+P.push(`<section class="page"><div class="eb">7 · 직원 앱 › 인증 시트 · 근태</div><h1>근태 탭과 날짜 상세</h1>
+  <div class="g" style="grid-template-columns:repeat(5,1fr);gap:4mm">${fig(L + 'app-sheet-in.jpg', '출근 인증 · 시안 시각 고르기')}${fig(L + 'app-att.jpg', '근태 목록 · 조퇴도 확인 필요 (아래로 스크롤)')}${fig(L + 'app-day-23.jpg', '조퇴한 날 상세')}${fig(L + 'app-day-24.jpg', '스케줄 없는 날 상세')}${fig(L + 'app-day-21.jpg', '지각한 날 상세')}</div>
+  <div class="note">"시안 · 찍을 시각"은 시안 확인용이라 실제 앱에는 넣지 않아요. 날짜 상세 아래 안내 한 줄("정시 전 출근 · 정시 후 퇴근은 스케줄 시각으로 보여요")은 회사 설정이 스케줄 기준일 때만 보여요.</div>
+  ${foot('앱 근태')}</section>`);
+
+P.push(`<section class="page"><div class="eb">8 · 문구</div><h1>상황별 문구 모음</h1>
+  <table><tr><th>위치</th><th>스케줄 기준 (기본)</th><th>찍은 시각 그대로</th></tr>
+    <tr><td>홈 · 출근 전</td><td>스케줄 있음: "10:00~19:00 근무 · 8시간" / 없음: "오늘은 스케줄이 없어요 · 출근하면 바로 기록돼요"</td><td>같음</td></tr>
+    <tr><td>홈 · 근무 중</td><td>"10:00 출근 · 19:00 퇴근 예정" / 지각: "10:12 출근 · 지각 12분 · 19:00 퇴근 예정" / 없음: "출근했어요 · 퇴근할 때 한 번 더 찍어 주세요"</td><td>"09:52 출근 · 19:00 퇴근 예정"</td></tr>
+    <tr><td>홈 · 퇴근 후</td><td>"10:00 – 19:00 · 8시간 근무" / 조퇴: "… · 조퇴 1시간 30분" / 없음: "퇴근했어요 · 오늘 기록 끝"</td><td>"09:52 – 19:24 · 8시간 32분 근무"</td></tr>
+    <tr><td>오늘 기록 줄</td><td>출근 10:00 · 퇴근 19:00 (지각 · 조퇴는 작은 주황 배지) / 없음: 출근 완료 · 퇴근 완료</td><td>찍은 시각</td></tr>
+    <tr><td>출근 토스트</td><td>"10:00 정상 출근했어요" / "10:12 출근 · 지각으로 기록했어요" / 없음: "출근했어요. 오늘도 힘내요"</td><td>"09:52 출근을 기록했어요"</td></tr>
+    <tr><td>퇴근 토스트</td><td>"19:00 정상 퇴근했어요. 수고 많았어요" / "17:30 퇴근 · 조퇴로 기록했어요" / 없음: "퇴근했어요. 수고 많았어요"</td><td>"19:24 퇴근을 기록했어요. 수고 많았어요"</td></tr>
+    <tr><td>퇴근 인증 시트</td><td>"10:00 출근 · 19:00 퇴근 예정" / 없음: "퇴근을 찍으면 오늘 기록이 끝나요"</td><td>"09:52 출근 · 지금 퇴근하면 8시간 32분 근무"</td></tr>
+    <tr><td>근태 목록</td><td>정상 "10:00 ~ 19:00 · 8시간" · 지각 "10:07 ~ 19:00 · 7시간 53분" · 조퇴 "10:00 ~ 17:40 · 6시간 40분" · 없음 "출근 · 퇴근 완료 · 스케줄 없는 날"</td><td>찍은 시각 · 실제 시간</td></tr>
+    <tr><td>매니저 · 내 근무</td><td>"10:12 출근 · 지각 · 근무 중" / 없음: "출근 · 근무 중"</td><td>찍은 시각</td></tr>
+    <tr><td>관리자 판정 메모</td><td colspan="2">정상 · 정시 N분 전 · 정시 N분 후 · 지각 N분 · 조퇴 N시간 N분 · 예정 없는 출근/퇴근 · (시차) 출근 가능 시간 안</td></tr></table>
+  ${foot('문구')}</section>`);
+
+P.push(`<section class="page"><div class="eb">9 · 검수 (모바일 · PC)</div><h1>UI/UX 검수 결과</h1><p class="d">바뀐 화면을 포함해 87개 화면 상태를 자동 점검했어요. 대시보드는 PC 1440 · 태블릿 820 · 모바일 390, 앱은 390 · 360 폭에서 직원 · 매니저 × 스케줄 있음 · 없음으로 확인했어요.</p>
+  <div class="g" style="grid-template-columns:1.2fr 1fr"><table class="chk"><tr><th>항목</th><th>범위</th><th>결과</th><th>메모</th></tr>
+    <tr><td>가로 넘침</td><td>87개 전체</td><td>통과</td><td>설정 예시 표는 760px 아래에서 위아래로 쌓임</td></tr>
+    <tr><td>아이콘 빠짐 · 이미지 깨짐</td><td>87개 전체</td><td>통과</td><td>새 아이콘 없이 기존 세트(gps · logout · info · calendar)만 사용</td></tr>
+    <tr><td>글자 오류</td><td>undefined · NaN · 영문 Workchip</td><td>통과</td><td>—</td></tr>
+    <tr><td>누르는 크기</td><td>터치 기기 32px 이상</td><td>통과</td><td>시안 전용 "처음으로" 칩(태블릿)만 작음 · 실제 서비스에는 없음</td></tr>
+    <tr><td>스크립트 오류</td><td>대시보드 · 앱</td><td>통과</td><td>설정 저장 → 앱 반영까지 확인</td></tr>
+    <tr><td>숫자 싱크</td><td>홈 KPI · 현황 · 특이사항</td><td>고침</td><td>고정 숫자 → 기록으로 계산</td></tr>
+    <tr><td>문법</td><td>토스트</td><td>고침</td><td>"조퇴으로" → "조퇴로"</td></tr>
+    <tr><td>색만으로 구분</td><td>지각 · 조퇴</td><td>통과</td><td>주황 + 글자 배지 함께</td></tr></table>
+  <div><h2>정해 주세요 · 개발 확인</h2><ol class="c">
+    <li><b>시차 출퇴근제</b> — 정해진 출근 시각이 없어 시안은 찍은 시각을 그대로 보여요. "하루 근무시간 충족"으로 볼지 정해 주세요.</li>
+    <li><b>허용 시간 안 지각</b> (10:03) — 정상으로 보고 10:00으로 보여 줬어요. 허용 시간 안이라도 찍은 시각을 보여 줄지 확인해 주세요.</li>
+    <li><b>기록 수정 요청 화면</b> — 직원이 고칠 시각을 고를 때 기본값도 보이는 시각(10:00)으로 할지.</li>
+    <li><b>푸시 · 알림 문구</b>(퇴근 10분 전 알림 등)도 같은 규칙을 따르게 해 주세요.</li>
+    <li><b>내보내기 · 급여</b>는 바뀌지 않아요(실제 시각 기준).</li></ol></div></div>
+  ${foot('검수')}</section>`);
+
+P.push(`<section class="page"><div class="eb">10 · 업데이트 기록</div><h1>전달 히스토리</h1>
+  <table><tr><th>날짜</th><th>파일</th><th>내용</th></tr>
+    <tr><td>2026.12.03 (추가)</td><td>workchip-punch-display-changes_2026-12-03.pdf</td><td>직원 앱 출퇴근 시간 표시 규칙 · 출퇴근 › 설정 새 카드 · 관리자 현황 표기 · 홈 숫자 싱크 · 검수 87개 상태</td></tr>
+    <tr><td>2026.12.03</td><td>workchip-uiux-review_2026-12-03.pdf</td><td>UI/UX 검수 90개 상태 · 날짜 싱크 · 급여 처리할 일 · 아이콘 2개 · 시계 표기 · 터치 영역</td></tr>
+    <tr><td>2026.12.03</td><td>workchip-payroll-changes_2026-12-03.pdf</td><td>급여 자동 확정 · 매니저 앱 급여 · 모바일 검토</td></tr>
+    <tr><td>2026.11.13</td><td>workchip-redesign-changes_2026-11-13.pdf</td><td>1차 리디자인(10.27)부터 QR 스티커 신청까지 누적</td></tr></table>
+  <div class="note" style="margin-top:6mm">관련 이미지(이번 캡처 20장)는 시안 첫 화면 › 받을 파일 › "출퇴근 표시 캡처"와 "이번 업데이트 한 번에 받기"에 들어 있어요.</div>
+  ${foot('업데이트 기록')}</section>`);
+document.getElementById('doc').innerHTML = P.join('');
+</script></body></html>
