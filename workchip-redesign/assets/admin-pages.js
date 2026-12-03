@@ -20,16 +20,16 @@
     const xlab = ['10.6', '10.10', '10.14', '10.20', '10.26'].map((l, i) => `<span class="xl tnum" style="left:${i * 25}%">${l}</span>`).join('');
     const avg = (data.reduce((a, b) => a + b, 0) / data.length).toFixed(1);
     const todo = [['time-edit', '출퇴근 기록 요청', REQS.length, 'attendance', 1], ['nav-payroll', '9월 급여 확정', window.PAY && !PAY.conf(2026, 8) ? 1 : 0, 'payroll', 0], ['calendar-check', '휴가 신청', LEAVES.filter((l) => l.st === 'pending').length, 'leave', 0], ['device-check', '확인할 기기', DEVICES.filter((d) => d.st === 'pending').length, 'members', 2], ['schedule-notify', '알리지 않은 스케줄 변경', 0, 'schedules', 0]];
-    const issues = [['출근 전', 8], ['반경 밖', 0], ['지각', 0], ['다른 근무지', 0], ['조퇴', 0], ['다른 기기', 0], ['퇴근 누락', 0], ['예정 없는 출근', 1]];
+    const K = A.attCount(), issues = [['출근 전', K.before], ['반경 밖', 0], ['지각', K.late], ['다른 근무지', 0], ['조퇴', K.early], ['다른 기기', 0], ['퇴근 누락', 0], ['예정 없는 출근', K.noplan]];
     const groups = [['경영지원', 92], ['외식사업', 88], ['성수점', 84], ['고잔점', 79], ['구월점', 95], ['배곧점', 81]];
     const onLeave = LEAVES.filter((l) => l.st === 'approved');
     return ph('오늘 운영', '10월 27일 화요일 · 오후 5:53 기준', `${fchip('근무지', 'mono/map-pin')}<a class="btn btn-primary" href="#/attendance">출퇴근 현황 보기</a>`) + `
     <div class="home-grid">
       <div class="grid">
         <div class="kpis">
-          <a class="kpi" href="#/attendance"><span>오늘 출근</span><b class="tnum">1<small>/ 9명</small></b><em>출근 전 8명</em></a>
-          <a class="kpi" href="#/attendance"><span>지금 근무 중</span><b class="tnum">1<small>명</small></b><em>예정 없는 출근 1명</em></a>
-          <a class="kpi" href="#/attendance"><span>오늘 지각</span><b class="tnum">0<small>건</small></b><em>최근 평균 10.5%</em></a>
+          <a class="kpi" href="#/attendance"><span>오늘 출근</span><b class="tnum">${K.came}<small>/ ${K.plan}명</small></b><em>출근 전 ${K.before}명</em></a>
+          <a class="kpi" href="#/attendance"><span>지금 근무 중</span><b class="tnum">${K.work}<small>명</small></b><em>예정 없는 출근 ${K.noplan}명</em></a>
+          <a class="kpi" href="#/attendance"><span>오늘 지각</span><b class="tnum">${K.late}<small>건</small></b><em>최근 평균 10.5%</em></a>
           <a class="kpi" href="#/leave"><span>오늘 휴가</span><b class="tnum">${onLeave.length}<small>명</small></b><em>내일 1명</em></a>
         </div>
         <section class="card">
@@ -44,7 +44,7 @@
           </div></div>
         </section>
         <section class="card">
-          <div class="card-h"><h2>특이사항<small>근태 이상 0명</small></h2><a class="link" href="#/attendance">출퇴근 현황에서 보기${ic('glyph/chevron-right')}</a></div>
+          <div class="card-h"><h2>특이사항<small>근태 이상 ${K.late + K.early}명</small></h2><a class="link" href="#/attendance">출퇴근 현황에서 보기${ic('glyph/chevron-right')}</a></div>
           <div class="stat-list">${issues.map(([l, v]) => `<div class="stat-row"><span>${l}</span><b class="tnum ${v ? '' : 'zero'}">${v}</b></div>`).join('')}</div>
         </section>
         <section class="card">
@@ -79,7 +79,21 @@
   });
 
   /* ───────────── 출퇴근 ───────────── */
-  const ST = { work: ['근무 중', 'badge-green'], before: ['출근 전', 'badge-grey'], leave: ['휴가', 'badge-blue'], off: ['휴무', 'badge-grey'] };
+  const ST = { work: ['근무 중', 'badge-green'], done: ['퇴근', 'badge-grey'], before: ['출근 전', 'badge-grey'], leave: ['휴가', 'badge-blue'], off: ['휴무', 'badge-grey'] };
+  /* 관리자 화면은 항상 실제로 찍은 시각 + 판정 메모 */
+  const NOW = '17:53';
+  const planOf = (m) => { const r = /^(\d\d:\d\d)–(\d\d:\d\d)$/.exec(m.plan || ''); return r ? { s: r[1], e: r[2], brk: 60 } : null; };
+  A.attNote = (m) => (m.pol === '시차 출퇴근제' && m.plan ? { i: m.in ? '출근 가능 시간 안' : '', o: m.out ? '정상' : '', j: {} } : PR.note(planOf(m), m.in, m.out));
+  A.attCells = (m) => {
+    const n = A.attNote(m), c = (t, x, warn) => (t ? `<td class="tnum"><b class="att-t">${t}</b>${x ? `<div class="sm ${warn === 2 ? 'att-info' : warn ? 'att-warn' : 'muted'}">${x}</div>` : ''}</td>` : `<td>${muted}</td>`);
+    const w = m.in ? PR.dur(PR.m(m.out || NOW) - PR.m(m.in)) : '';
+    return c(m.in, n.i, n.j.inSt === 'late' ? 1 : n.j.inSt === 'noplan' ? 2 : 0) + c(m.out, n.o, n.j.outSt === 'early') + (w ? `<td class="tnum">${w}${m.out ? '' : '<div class="muted sm">근무 중</div>'}</td>` : `<td>${muted}</td>`);
+  };
+  A.attCount = () => {
+    const k = { came: 0, plan: 0, before: 0, work: 0, late: 0, early: 0, noplan: 0 };
+    MEMBERS.forEach((m) => { const n = A.attNote(m).j; if (m.plan && !['leave', 'off'].includes(m.st)) { k.plan++; m.in ? k.came++ : k.before++; } if (m.st === 'work') k.work++; if (n.inSt === 'late') k.late++; if (n.outSt === 'early') k.early++; if (m.in && !m.plan) k.noplan++; });
+    return k;
+  };
   const ISSUE = ['지각', '조퇴', '퇴근 누락', '반경 밖', '다른 근무지', '다른 기기'];
   PAGES.attendance = function () {
     const tab = tabOf('attendance');
@@ -112,12 +126,12 @@
       const [l, c] = ST[m.st];
       return `<tr data-act="attRow" data-n="${m.n}"><td>${person(m)}</td><td><span class="badge ${c}">${l}</span></td>
         <td>${m.plan ? `${m.plan}${m.sub ? `<div class="muted sm">${m.sub}</div>` : ''}` : muted}</td>
-        <td class="tnum">${m.in || muted}</td><td>${muted}</td><td class="tnum">${m.in ? '7시간 58분' : muted}</td><td>${m.in ? m.wp : muted}</td></tr>`;
+        ${A.attCells(m)}<td>${m.in ? m.wp : muted}</td></tr>`;
     }).join('');
     return head + toolbar + `
       <div class="toolbar chips-scroll">
-        ${sc('all', '전체', all.length)}${sc('work', '근무 중', cnt('work'))}${sc('before', '출근 전', cnt('before'))}${sc('rest', '휴가·휴무', cnt('leave') + cnt('off'))}
-        <button class="chip" data-act="issues">${ic('color/alert')}근태 이상 <span class="num tnum">0</span>${ic('glyph/chevron-down')}</button>
+        ${sc('all', '전체', all.length)}${sc('work', '근무 중', cnt('work'))}${sc('done', '퇴근', cnt('done'))}${sc('before', '출근 전', cnt('before'))}${sc('rest', '휴가·휴무', cnt('leave') + cnt('off'))}
+        <button class="chip" data-act="issues">${ic('color/alert')}근태 이상 <span class="num tnum">${A.attCount().late + A.attCount().early}</span>${ic('glyph/chevron-down')}</button>
       </div>
       <div class="table-card"><div class="t-scroll"><table class="t clickable">
         <thead><tr><th>구성원</th><th>상태</th><th>근무 계획</th><th>출근</th><th>퇴근</th><th>근무</th><th>근무지</th></tr></thead>
@@ -129,7 +143,7 @@
     $$('[data-st]', p).forEach((b) => (b.onclick = () => { S.st.attendance = b.dataset.st; render(); }));
   };
   A.acts.attDay = (b) => { const d = +b.dataset.d; S.ui.attDay = d ? (S.ui.attDay || 0) + d * ((S.ui.attView || 'day') === 'day' ? 1 : 30) : 0; render(); };
-  A.acts.issues = (b) => popover(b, `<div class="p-sec">근태 이상 · 오늘</div>${ISSUE.map((l) => `<button class="p-item">${l}<span class="end tnum">0명</span></button>`).join('')}`, null, { width: 200 });
+  A.acts.issues = (b) => popover(b, `<div class="p-sec">근태 이상 · 오늘</div>${ISSUE.map((l) => `<button class="p-item">${l}<span class="end tnum">${{ 지각: A.attCount().late, 조퇴: A.attCount().early }[l] || 0}명</span></button>`).join('')}`, null, { width: 200 });
   A.acts.monthly = () => { S.tab.attendance = 0; S.ui.attView = 'month'; };
 
   function approvals() {
@@ -159,16 +173,35 @@
   A.acts.lineDel = (b) => { S.ui.line.splice(+b.dataset.i, 1); render(); };
   function attSettings() {
     const row = (t, d, ctl) => `<div class="set-row"><div><b>${t}</b><small>${d}</small></div>${ctl}</div>`;
+    const c = PR.get();
+    const opt = (v, t, d) => `<button type="button" data-v="${v}" aria-pressed="${c.view === v}"><span><b>${t}</b><small>${d}</small></span></button>`;
     return `<section class="card form-card form-sec"><div class="card-h"><h2>판정 기준</h2></div>
-        ${row('지각 허용 시간', '출근 시각보다 이만큼 늦어도 정상으로 봐요.', ui.stepper('late', 5, '분'))}
-        ${row('조퇴 허용 시간', '퇴근 시각보다 이만큼 일찍 나가도 정상으로 봐요.', ui.stepper('early', 0, '분'))}
+        ${row('지각 허용 시간', '출근 시각보다 이만큼 늦어도 정상으로 봐요.', ui.stepper('late', c.late, '분'))}
+        ${row('조퇴 허용 시간', '퇴근 시각보다 이만큼 일찍 나가도 정상으로 봐요.', ui.stepper('early', c.early, '분'))}
         ${row('출근 가능 시간', '출근 시각 몇 분 전부터 출근을 찍을 수 있어요.', ui.stepper('before', 60, '분'))}</section>
+      <section class="card form-card form-sec" id="pvSec"><div class="card-h"><h2>직원 앱 출퇴근 시간 표시<em class="new">NEW</em></h2></div>
+        <p class="card-desc">직원이 앱에서 보는 출근·퇴근 시각을 정해요. 관리자 화면에는 언제나 실제로 찍은 시각이 그대로 보여요.</p>
+        <div class="pick cards pay-basis" id="pvMode">${opt('plan', '스케줄 기준으로 보여주기', '정시 전 출근·정시 후 퇴근은 스케줄 시각으로, 지각·조퇴만 찍은 시각으로 보여줘요. 스케줄이 없는 날은 시각 없이 출근·퇴근만 보여줘요.')}${opt('all', '찍은 시각 그대로 보여주기', '스케줄과 관계없이 출근·퇴근을 찍은 시각을 모두 보여줘요.')}</div>
+        <div class="pv-tbl" id="pvTbl"></div></section>
       <section class="card form-card form-sec"><div class="card-h"><h2>자동 처리</h2></div>
         ${row('자동 퇴근', '퇴근을 안 찍으면 퇴근 시각 4시간 뒤 자동으로 퇴근 처리해요.', ui.switch(true))}
         ${row('퇴근 10분 전 알림', '직원 앱으로 퇴근 기록 알림을 보내요.', ui.switch(true))}
         ${row('다른 기기 출퇴근 막기', '등록한 기기로만 출퇴근할 수 있어요.', ui.switch(false))}</section>
-      <div class="form-actions"><button class="btn btn-primary btn-lg" data-act="saved">저장</button></div>`;
+      <div class="form-actions"><button class="btn btn-primary btn-lg" data-act="attSave">저장</button></div>`;
   }
+  /* 설정 미리보기 — 예시 스케줄 10:00–19:00 (휴게 1시간) */
+  const PV = [['정시 전 출근 · 정시 후 퇴근', { s: '10:00', e: '19:00', brk: 60 }, '09:52', '19:24'], ['지각', { s: '10:00', e: '19:00', brk: 60 }, '10:12', '19:03'], ['조퇴', { s: '10:00', e: '19:00', brk: 60 }, '09:58', '17:30'], ['스케줄 없는 날', null, '13:05', '18:10']];
+  const pvCell = (x, k) => (x.timeless ? `<b>${x[k + 'Tag']}</b>` : `<b class="tnum">${x[k]}</b><small>${x[k + 'Tag']}</small>`);
+  function pvDraw(p) {
+    const el = $('#pvTbl', p); if (!el) return;
+    const c = { view: pickVals($('#pvMode', p))[0] || 'plan', late: +$('#late', p).textContent, early: +$('#early', p).textContent };
+    el.innerHTML = `<div class="pv-h"><span>예시 · 스케줄 10:00–19:00</span><span>관리자 화면 · 찍은 시각</span><span>직원 앱</span></div>` + PV.map(([t, plan, i, o]) => {
+      const n = PR.note(plan, i, o, c), x = PR.staff(plan, i, o, c);
+      return `<div class="pv-r"><span class="pv-t">${t}</span><span class="pv-a"><span><b class="tnum">${i}</b><small>${n.i}</small></span><span><b class="tnum">${o}</b><small>${n.o}</small></span></span><span class="pv-s"><span>${pvCell(x, 'in')}</span><span>${pvCell(x, 'out')}</span></span></div>`;
+    }).join('');
+  }
+  A.after.attendance = ((f) => (p) => { f(p); if (!$('#pvTbl', p)) return; pvDraw(p); $('#pvMode', p).addEventListener('change', () => pvDraw(p)); p.querySelectorAll('.stepper').forEach((s) => s.addEventListener('change', () => pvDraw(p))); })(A.after.attendance);
+  A.acts.attSave = () => { PR.set({ view: pickVals($('#pvMode'))[0], late: +$('#late').textContent, early: +$('#early').textContent }); toast(PR.get().view === 'plan' ? '저장했어요 · 직원 앱에 스케줄 기준으로 보여요' : '저장했어요 · 직원 앱에 찍은 시각 그대로 보여요'); };
   A.acts.saved = () => toast('저장했어요');
 
   /* ───────────── 휴가 ───────────── */

@@ -998,3 +998,20 @@ body[data-dev="inapp"] .phone { padding-top: 92px; }
 .pr-state.warn { background: var(--orange-50); } .pr-state.warn > .ic { font-size: 24px; }
 .fbox.mgr a.row { color: inherit; }
 .fbox.mgr .row .txt small { display: block; font-size: 12.5px; color: var(--text-sub); }
+
+/* 2026-12-03 · 출퇴근 시간 표시 */
+.today-rec .rec-w { font-style: normal; font-size: 11px; font-weight: 700; color: #D9480F; background: #FFF0E6; padding: 1px 6px; border-radius: 6px; align-self: center; }
+.tline .tl-w { font-style: normal; color: #D9480F; font-weight: 600; }
+.tl-sum { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; padding: 14px 16px; border-radius: 14px; background: var(--grey-50, #F4F6F9); font-size: 14px; color: var(--text-sub, #5A6475); }
+.tl-sum b { font-size: 16px; color: var(--text-strong, #182131); }
+.tl-note { display: flex; gap: 6px; align-items: flex-start; margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-weak, #7C8597); }
+.tl-note .ic { font-size: 16px; flex: none; margin-top: 1px; }
+.proto-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 4px 0 8px; padding: 8px 10px; border: 1px dashed #C9D1DD; border-radius: 12px; font-size: 12px; color: #7C8597; }
+.proto-row > span { font-weight: 700; margin-right: 2px; }
+.proto-row button, .proto-at .pick button { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 0; background: #fff; box-shadow: 0 0 0 1px #DDE2EA inset; font: inherit; font-size: 12px; font-weight: 600; color: #4A5466; cursor: pointer; }
+.proto-row .ic { font-size: 14px; color: var(--primary, #0A66E4); }
+.proto-at { margin-top: 14px; padding: 10px; border: 1px dashed #C9D1DD; border-radius: 12px; text-align: left; }
+.proto-at > span { display: block; font-size: 12px; font-weight: 700; color: #7C8597; margin-bottom: 6px; }
+.proto-at .pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.proto-at .pick button[aria-pressed="true"] { background: #E8F1FF; color: #0A66E4; box-shadow: 0 0 0 1px #0A66E4 inset; }
+@media (pointer: coarse) { .proto-row button, .proto-at .pick button { min-height: 40px; } }

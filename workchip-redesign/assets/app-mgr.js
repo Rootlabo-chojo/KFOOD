@@ -79,7 +79,7 @@
         <div class="mg-h"><b>그룹별 출근</b><span>오늘</span></div>
         ${GROUPS.map((g) => { const G = PEOPLE.filter((p) => p.g === g), dd = G.filter((p) => !['off', 'leave'].includes(p.st)).length, ii = G.filter((p) => ['work', 'late'].includes(p.st)).length; return `<button class="gbar" data-m="grp" data-v="${g}"><span>${g}</span><i><b style="width:${dd ? (ii / dd) * 100 : 0}%"></b></i><em class="tnum">${ii}/${dd}</em></button>`; }).join('')}
       </section>
-      <section class="my-mini">${A.charImg(S.out ? 'leave' : S.in ? 'working' : 'default', 'mm-char')}<span class="mm-t"><small>내 근무 · ${A.PLAN.s}–${A.PLAN.e}</small><b>${S.out ? `퇴근 ${S.out}` : S.in ? `${S.in} 출근 · 근무 중` : '아직 출근 전이에요'}</b></span>
+      <section class="my-mini">${A.charImg(S.out ? 'leave' : S.in ? 'working' : 'default', 'mm-char')}<span class="mm-t"><small>내 근무 · ${A.todayPlan() ? `${A.PLAN.s}–${A.PLAN.e}` : '스케줄 없음'}</small><b>${((x) => (S.out ? (x.timeless ? '퇴근했어요' : `퇴근 ${x.out}${/조퇴/.test(x.outTag) ? ' · 조퇴' : ''}`) : S.in ? (x.timeless ? '출근 · 근무 중' : `${x.in} 출근${/지각/.test(x.inTag) ? ' · 지각' : ''} · 근무 중`) : '아직 출근 전이에요'))(A.myView())}</b></span>
         ${S.out ? '' : `<button class="btn ${S.in ? 'btn-dark' : 'btn-primary'} btn-sm" data-m="punch">${S.in ? '퇴근하기' : '출근하기'}</button>`}</section>
     </div>${A.tabbar('home')}</div>`;
   }

@@ -159,6 +159,16 @@
     };
   };
 
+  /* 직원 앱에 보이는 값 (출퇴근 → 설정 · 직원 앱 출퇴근 시간 표시) */
+  A.staffView = (m) => {
+    if (!m.in) return '';
+    const c = PR.get(), flex = m.pol === '시차 출퇴근제';
+    const r = /^(\d\d:\d\d)–(\d\d:\d\d)$/.exec(m.plan || ''), plan = r ? { s: r[1], e: r[2], brk: 60 } : null;
+    const x = flex ? { in: m.in, out: m.out, inTag: '출근', outTag: m.out ? '퇴근' : '' } : PR.staff(plan, m.in, m.out, c);
+    const cell = (k, l) => `<div><span>${l}</span><b class="tnum">${x.timeless ? x[k + 'Tag'] || '—' : x[k] || '—'}${!x.timeless && x[k] ? `<small>${x[k + 'Tag']}</small>` : ''}</b></div>`;
+    const why = flex ? '시차 출퇴근제는 정해진 출근 시각이 없어서 찍은 시각을 그대로 보여줘요.' : c.view === 'all' ? '찍은 시각 그대로 보여주기를 쓰고 있어요.' : !plan ? '스케줄이 없는 날이라 시각 없이 출근·퇴근만 보여줘요.' : '정시 전 출근·정시 후 퇴근은 스케줄 시각으로, 지각·조퇴만 찍은 시각으로 보여줘요.';
+    return `<p class="sec-t">직원 앱에는 이렇게 보여요</p><div class="box sv-box"><div class="summary">${cell('in', '출근')}${cell('out', '퇴근')}</div><p class="sv-why">${why} <button type="button" class="link sv-go">표시 설정 바꾸기</button></p></div>`;
+  };
   /* 출퇴근 한 사람 자세히 */
   acts.attRow = (tr) => {
     const m = MEMBERS.find((x) => x.n === tr.dataset.n);
@@ -167,10 +177,11 @@
       body: `<div class="who">${A.person(m)}<span class="badge badge-grey">${m.pol}</span></div>
         <div class="box"><div class="summary"><div><span>오늘 근무 계획</span><b>${m.plan || '없음'}</b></div><div><span>근무지</span><b>${m.wp}</b></div><div><span>등록 기기</span><b>${m.n === '서다은' ? 'iPhone 13 · 확인 필요' : '1대'}</b></div></div></div>
         <p class="sec-t">오늘 기록</p>
-        <ol class="timeline">${m.in ? `<li>${ic('color/gps', 'lead')}<span class="txt"><b>출근 ${m.in}</b><small>${m.wp} · QR 코드 + GPS · 반경 안</small></span></li>` : `<li>${ic('color/ap-waiting', 'lead')}<span class="txt"><b>아직 기록이 없어요</b><small>${m.st === 'leave' ? '오늘은 휴가예요' : m.st === 'off' ? '오늘은 휴무예요' : '출근 전이에요'}</small></span></li>`}</ol>`,
+        <ol class="timeline">${m.in ? `<li>${ic('color/gps', 'lead')}<span class="txt"><b>출근 ${m.in}${A.attNote(m).i ? ` · ${A.attNote(m).i}` : ''}</b><small>${m.wp} · QR 코드 + GPS · 반경 안</small></span></li>${m.out ? `<li>${ic('color/logout', 'lead')}<span class="txt"><b>퇴근 ${m.out}${A.attNote(m).o ? ` · ${A.attNote(m).o}` : ''}</b><small>${m.wp} · QR 코드 + GPS · 반경 안</small></span></li>` : ''}` : `<li>${ic('color/ap-waiting', 'lead')}<span class="txt"><b>아직 기록이 없어요</b><small>${m.st === 'leave' ? '오늘은 휴가예요' : m.st === 'off' ? '오늘은 휴무예요' : '출근 전이에요'}</small></span></li>`}</ol>${A.staffView(m)}`,
       footer: '<button class="btn btn-grey btn-lg" id="msg">알림 보내기</button><button class="btn btn-primary btn-lg" id="fix">기록 고치기</button>',
     });
     sheet.$('#msg').onclick = () => { sheet.close(); toast(`${m.n}님께 출근 알림을 보냈어요`); };
+    sheet.$('.sv-go')?.addEventListener('click', () => { sheet.close(); S.tab.attendance = 3; render(); });
     sheet.$('#fix').onclick = () => {
       sheet.setBody(`<div class="who">${A.person(m)}</div>${ui.field('고칠 기록', ui.seg(['출근', '퇴근'], 0, 'block'))}
         ${ui.field('시각', '<input class="input sm" type="time" value="09:58">')}${ui.field('사유', '<textarea class="input" placeholder="예: 기기 오류로 기록이 빠졌어요"></textarea>', '고친 기록은 직원 앱에 알림으로 가고, 기록 변경 이력에 남아요.')}`);

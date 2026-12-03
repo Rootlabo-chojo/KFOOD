@@ -930,3 +930,28 @@ td.cell:hover .cell-empty { color: var(--grey-400); }
   .chip, .tsearch { height: 40px; }
 }
 .pay-banner.warn { background: var(--orange-50); } .pay-banner.warn > .ic { font-size: 24px; } .pay-banner.warn .link { color: var(--orange-500); }
+
+/* 2026-12-03 · 직원 앱 출퇴근 시간 표시 */
+.pv-tbl { margin-top: 14px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.pv-h, .pv-r { display: grid; grid-template-columns: 1.1fr 1.3fr 1.3fr; gap: 12px; padding: 12px 16px; align-items: center; }
+.pv-h { background: var(--grey-50); font-size: 12px; font-weight: 600; color: var(--text-sub); }
+.pv-r + .pv-r, .pv-h + .pv-r { border-top: 1px solid var(--line); }
+.pv-t { font-size: 14px; font-weight: 600; color: var(--text-strong); }
+.pv-a, .pv-s { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pv-a > span, .pv-s > span { display: flex; flex-direction: column; gap: 1px; }
+.pv-a b { font-size: 14px; color: var(--text); font-weight: 600; } .pv-s b { font-size: 14px; color: var(--primary); font-weight: 700; }
+.pv-tbl small { font-size: 12px; color: var(--text-sub); }
+.att-t { font-weight: 600; color: var(--text-strong); }
+.att-warn { color: #D9480F; font-weight: 600; }
+.sv-box .summary b { color: var(--primary); }
+.sv-box .summary small { margin-left: 8px; font-size: 12px; color: var(--text-sub); font-weight: 400; }
+.att-info { color: var(--primary); font-weight: 600; }
+.sv-why { margin: 10px 0 0; font-size: 13px; color: var(--text-sub); line-height: 1.5; }
+.sv-why .link { display: inline; background: none; border: 0; padding: 0; font: inherit; color: var(--primary); font-weight: 600; cursor: pointer; }
+@media (max-width: 760px) {
+  .pv-h { display: none; }
+  .pv-r { grid-template-columns: 1fr; row-gap: 8px; }
+  .pv-t { grid-column: 1 / -1; }
+  .pv-a::before { content: '관리자 화면'; } .pv-s::before { content: '직원 앱'; }
+  .pv-a, .pv-s { grid-template-columns: 1fr 1fr; } .pv-a::before, .pv-s::before { grid-column: 1 / -1; font-size: 12px; color: var(--text-sub); font-weight: 600; }
+}
