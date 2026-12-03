@@ -18,7 +18,10 @@
   };
   // 시안 미리보기용: 주소 뒤 ?h=21 처럼 넣으면 그 시각으로 로그인 화면을 보여 줘요
   let HOV = new URLSearchParams(location.search).get('h');
-  const clockNow = () => { const d = new Date(); if (HOV != null) d.setHours(+HOV); return d; };
+  // 시계는 지금 시각 그대로, 날짜는 시안 예시 기준일(2026.10.27)에 맞춤 — 스케줄 · 근태 · 급여와 같은 날
+  const demoNow = () => { const d = new Date(); return new Date(2026, 9, 27, d.getHours(), d.getMinutes(), d.getSeconds()); };
+  const clockNow = () => { const d = demoNow(); if (HOV != null) d.setHours(+HOV); return d; };
+  const hm12 = (d) => `<small>${d.getHours() < 12 ? '오전' : '오후'}</small>${d.getHours() % 12 || 12}:${pad(d.getMinutes())}`;
   const loginMode = (h) => (h >= 6 && h < 20 ? 'work' : 'off');
   const roleBadge = () => `<button class="role-badge ${S.role}" data-a="role">${S.role === 'mgr' ? '매니저' : '직원'}${ic('glyph/chevron-down')}</button>`;
   const pad = (n) => String(n).padStart(2, '0');
@@ -123,7 +126,7 @@
   /* ───────────── 홈 (캐릭터) ───────────── */
   const PLAN = { s: '10:00', e: '19:00', label: '10:00~19:00 근무 · 8시간' };
   function home() {
-    const d = new Date();
+    const d = demoNow();
     const ph = S.out ? 'done' : S.in ? 'work' : 'before';
     const C = {
       before: { c: 'default', b: '오늘도 힘내요!', badge: ['출근 전', 'b-grey'], sub: PLAN.label, btn: `<button class="btn-main" data-a="punch">${ic('mono/log-in')}출근하기</button>` },
@@ -133,7 +136,7 @@
     return `<div class="phone fg">${coTop()}<div class="body fg-body">
       <section class="hero-card">
         <div class="hc-top"><span>${ko(d)}</span><span class="pbadge ${C.badge[1]}">${C.badge[0]}</span></div>
-        <p class="hc-time tnum" id="homeClock">${pad(d.getHours())}:${pad(d.getMinutes())}</p>
+        <p class="hc-time tnum" id="homeClock">${hm12(d)}</p>
         <p class="hc-sub">${C.sub}</p>
         <div class="hc-stage">
           <div class="hc-char">
@@ -407,7 +410,7 @@
       <section class="card list">
         ${r('login-info', '로그인 정보', '', 'loginInfo')}${r('biz-dashboard', '사업자 대시보드', '', 'admin')}${r('qr', 'QR 스티커 신청', '대시보드에서', 'sticker')}${r('logout', '로그아웃', '', 'logout')}
       </section>
-      <section class="card list">${r('add-home', '앱 버전', '<span class="ver">2.4.0</span><em class="ver-ok">최신</em>', 'version')}</section>
+      <section class="card list">${r('app-version', '앱 버전', '<span class="ver">2.4.0</span><em class="ver-ok">최신</em>', 'version')}</section>
       <button class="more center" data-a="privacy">개인정보처리방침</button>
     </div>${tabbar('more')}</div>`;
   }
@@ -566,9 +569,9 @@
     window.scrollTo(0, 0);
     $('#seg')?.addEventListener('change', (e) => { S.team = e.detail === 'team'; route(); });
     $('#af')?.addEventListener('change', (e) => { S.attFilter = e.detail; route(); });
-    if (r === 'home') tick = setInterval(() => { const c = $('#homeClock'); if (!c) return; const d = new Date(); c.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`; }, 5000);
+    if (r === 'home') tick = setInterval(() => { const c = $('#homeClock'); if (!c) return; c.innerHTML = hm12(demoNow()); }, 5000);
   }
-  window.APP = { S, $, $$, tabbar, coTop, charImg, punch, route, ko, pad, info, PLAN };
+  window.APP = { now: demoNow, S, $, $$, tabbar, coTop, charImg, punch, route, ko, pad, info, PLAN };
   window.addEventListener('hashchange', route);
   window.addEventListener('themechange', route);
   addEventListener('DOMContentLoaded', route);

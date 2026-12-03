@@ -9,14 +9,14 @@
     { id: 5, n: '배수아', g: '고잔점', t: '파트타임', wage: 12000, s: '15:00', e: '21:00' },
     { id: 6, n: '강하린', g: '구월점', t: '파트타임', wage: 11500, s: '18:00', e: '23:00' },
   ];
-  const TODAY = new Date(2026, 11, 3);
+  const TODAY = new Date(2026, 9, 27); // 시안 전체 예시 기준일 (대시보드 · 앱과 같음)
   const pad = (n) => String(n).padStart(2, '0');
   const ym = (y, m) => `${y}-${pad(m + 1)}`;
   const toMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
   const fmt = (m) => `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`;
   const DEF = {
     set: { basis: 'actual', inPlan: true, unit: 30, round: 'floor', cut: 'day', weekly: false, ot: 'none', weekStart: 0, autoOn: true, autoDay: 5, autoHold: true, autoNotify: true },
-    wage: {}, ovr: {}, conf: { '2026-10': { at: '2026.11.05 00:01', by: '자동' } },
+    wage: {}, ovr: {}, conf: { '2026-08': { at: '2026.09.05 00:01', by: '자동' } },
   };
   let st = (() => { try { return { ...DEF, ...JSON.parse(sessionStorage.getItem(KEY)) }; } catch (e) { return JSON.parse(JSON.stringify(DEF)); } })();
   st.set = { ...DEF.set, ...st.set };
@@ -74,9 +74,9 @@
 
   /* 아이콘 (컬러 아이콘 세트와 같은 결의 급여 아이콘) */
   const svg = (deep, base, soft, gold) => `<svg width="24" height="24" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3.2" fill="${soft}"/><rect x="2" y="8.2" width="20" height="2.6" fill="${base}"/><rect x="4.6" y="14" width="6" height="1.8" rx=".9" fill="${base}"/><circle cx="18" cy="17.4" r="4.4" fill="${gold}"/><path d="M16.2 16l.9 3 .9-2.2.9 2.2.9-3" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  if (window.WC_ICONS) { WC_ICONS.light['nav-payroll'] = svg('#0A65E8', '#4A90F7', '#D3E4FD', '#FFB31F'); WC_ICONS.dark['nav-payroll'] = svg('#2778EF', '#4A90F7', '#C8D8EF', '#FFB31F'); }
 
   window.PAY = {
+    held: (y, m) => { const s = st.set; if (st.conf[ym(y, m)] || !s.autoOn || !s.autoHold || nextAuto(y, m) > TODAY) return 0; return PEOPLE.filter((p) => person(p, y, m).check).length; }, // 회사 전체 기준 확인 필요 인원
     PEOPLE, TODAY, st: () => st, save, person, days, dayCalc, conf, nextAuto, kd, hm, won, ym, fmt, ended, STAT,
     list: (y, m, groups) => PEOPLE.filter((p) => !groups || groups.includes(p.g)).map((p) => person(p, y, m)),
     confirm(y, m, by, who) { st.conf[ym(y, m)] = { at: `${TODAY.getFullYear()}.${pad(TODAY.getMonth() + 1)}.${pad(TODAY.getDate())} ${by === '자동' ? '00:01' : '14:20'}`, by, who }; save(); },

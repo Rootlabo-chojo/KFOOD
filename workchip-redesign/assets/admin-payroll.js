@@ -4,7 +4,7 @@
   const R = A.ROUTES, li = R.findIndex((r) => r[0] === 'leave');
   R.splice(li + 1, 0, ['payroll', '급여', 'nav-payroll', '근태']);
   const P = window.PAY, hm = P.hm, won = P.won;
-  const ui2 = (S.ui.pay = S.ui.pay || { y: 2026, m: 10, f: 'all', q: '', grp: '' });
+  const ui2 = (S.ui.pay = S.ui.pay || { y: 2026, m: 8, f: 'all', q: '', grp: '' });
   const GROUPS = [...new Set(P.PEOPLE.map((p) => p.g))];
   const monthLabel = (y, m) => `${y}년 ${m + 1}월`;
 
@@ -16,10 +16,11 @@
     const sum = (k) => all.reduce((a, p) => a + p[k], 0);
     const nx = P.nextAuto(y, m), can = P.ended(y, m), st = P.st().set;
     const banner = c ? `<div class="pay-banner ok">${ic('color/ap-approved')}<div><b>${m + 1}월 급여를 확정했어요</b><small>${c.at} · ${c.by === '자동' ? '자동 확정 (한국 시간)' : `${c.who || '김하늘'}님이 확정`} · 확정한 달은 기록을 고칠 수 없어요</small></div><button class="btn btn-grey btn-sm" data-act="payUnconf">확정 취소</button></div>`
+      : P.held(y, m) ? `<div class="pay-banner warn">${ic('color/alert')}<div><b>${P.kd(nx)} 00:01 자동 확정을 미뤘어요</b><small>확인 필요 ${cnt('check')}건이 남아 있어요 · 확인 필요를 고치면 다음 날 00:01에 다시 확정해요 · 지금 직접 확정해도 돼요</small></div><button class="link" data-pf="check">확인 필요 보기</button></div>`
       : st.autoOn ? `<div class="pay-banner">${ic('mono/timer')}<div><b>${P.kd(nx)} 00:01에 자동으로 확정돼요</b><small>한국 시간(Asia/Seoul) 기준 · 매월 ${st.autoDay === 'last' ? '말일' : `${st.autoDay}일`} · 바꾸려면 계산 설정${cnt('check') && st.autoHold ? ` · <em>확인 필요 ${cnt('check')}건이 남아 있으면 미뤄요</em>` : ''}</small></div><button class="link" data-goto="payroll" data-tab="1" onclick="A.S.tab.payroll=1;A.render()">설정</button></div>`
       : `<div class="pay-banner off">${ic('mono/info')}<div><b>자동 확정이 꺼져 있어요</b><small>달이 끝나면 직접 확정해 주세요</small></div><button class="link" onclick="A.S.tab.payroll=1;A.render()">켜기</button></div>`;
     return `<div class="toolbar">
-        <div class="datenav"><button class="icon-btn" data-act="payMon" data-d="-1" aria-label="이전 달">${ic('glyph/chevron-left')}</button><b class="tnum">${monthLabel(y, m)}</b><button class="icon-btn" data-act="payMon" data-d="1" aria-label="다음 달" ${y === 2026 && m >= 11 ? 'disabled' : ''}>${ic('glyph/chevron-right')}</button></div>
+        <div class="datenav"><button class="icon-btn" data-act="payMon" data-d="-1" aria-label="이전 달">${ic('glyph/chevron-left')}</button><b class="tnum">${monthLabel(y, m)}</b><button class="icon-btn" data-act="payMon" data-d="1" aria-label="다음 달" ${y === 2026 && m >= 9 ? 'disabled' : ''}>${ic('glyph/chevron-right')}</button></div>
         <div class="spacer"></div>
         <div class="pay-grp">${ui.select('payGrp', [['', '전체 그룹'], ...GROUPS.map((g) => [g, g])], ui2.grp)}</div>
         <label class="tsearch">${ic('glyph/search')}<input id="payQ" placeholder="이름 찾기" value="${ui2.q}"></label>

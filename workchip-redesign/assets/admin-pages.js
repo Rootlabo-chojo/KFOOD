@@ -19,7 +19,7 @@
     const ylab = ticks.map((g) => `<span class="yl tnum" style="top:${(y(g) / H) * 100}%">${g}%</span>`).join('');
     const xlab = ['10.6', '10.10', '10.14', '10.20', '10.26'].map((l, i) => `<span class="xl tnum" style="left:${i * 25}%">${l}</span>`).join('');
     const avg = (data.reduce((a, b) => a + b, 0) / data.length).toFixed(1);
-    const todo = [['time-edit', '출퇴근 기록 요청', REQS.length, 'attendance', 1], ['calendar-check', '휴가 신청', LEAVES.filter((l) => l.st === 'pending').length, 'leave', 0], ['device-check', '확인할 기기', DEVICES.filter((d) => d.st === 'pending').length, 'members', 2], ['schedule-notify', '알리지 않은 스케줄 변경', 0, 'schedules', 0]];
+    const todo = [['time-edit', '출퇴근 기록 요청', REQS.length, 'attendance', 1], ['nav-payroll', '9월 급여 확정', window.PAY && !PAY.conf(2026, 8) ? 1 : 0, 'payroll', 0], ['calendar-check', '휴가 신청', LEAVES.filter((l) => l.st === 'pending').length, 'leave', 0], ['device-check', '확인할 기기', DEVICES.filter((d) => d.st === 'pending').length, 'members', 2], ['schedule-notify', '알리지 않은 스케줄 변경', 0, 'schedules', 0]];
     const issues = [['출근 전', 8], ['반경 밖', 0], ['지각', 0], ['다른 근무지', 0], ['조퇴', 0], ['다른 기기', 0], ['퇴근 누락', 0], ['예정 없는 출근', 1]];
     const groups = [['경영지원', 92], ['외식사업', 88], ['성수점', 84], ['고잔점', 79], ['구월점', 95], ['배곧점', 81]];
     const onLeave = LEAVES.filter((l) => l.st === 'approved');

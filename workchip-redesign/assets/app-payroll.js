@@ -2,7 +2,7 @@
 (function () {
   const A = window.APP, P = window.PAY, { $$ } = A, hm = P.hm, won = P.won;
   const MY = ['성수점', '고잔점']; // 이 매니저가 권한 있는 그룹 (예시) — 구월점은 보이지 않음
-  const V = { y: 2026, m: 10, f: 'all', g: '' };
+  const V = { y: 2026, m: 8, f: 'all', g: '' };
   const kdS = (d) => `${d.getMonth() + 1}.${d.getDate()} (${'일월화수목금토'[d.getDay()]})`;
 
   function page() {
@@ -11,10 +11,11 @@
     const pay = all.reduce((a, p) => a + p.pay, 0), rec = all.reduce((a, p) => a + p.rec, 0), s = P.st().set, nx = P.nextAuto(y, m), can = P.ended(y, m);
     const state = c ? `<div class="pr-state ok">${ic('color/ap-approved')}<span><b>확정했어요</b><small>${c.at} · ${c.by === '자동' ? '자동 확정' : `${c.who || '매니저'} 확정`}</small></span></div>`
       : !can ? `<div class="pr-state">${ic('mono/timer')}<span><b>이번 달은 아직 정산 중이에요</b><small>달이 끝나면 확정할 수 있어요${s.autoOn ? ` · ${kdS(nx)} 00:01 자동 확정` : ''}</small></span></div>`
+      : P.held(y, m) ? `<div class="pr-state warn">${ic('color/alert')}<span><b>${kdS(nx)} 자동 확정을 미뤘어요</b><small>${cnt('check') ? `확인 필요 ${cnt('check')}명을 고치면` : `다른 그룹에 확인 필요 ${P.held(y, m)}명이 있어요 · 관리자가 고치면`} 다음 날 00:01에 다시 확정해요</small></span></div>`
       : s.autoOn ? `<div class="pr-state">${ic('mono/timer')}<span><b>${kdS(nx)} 00:01 자동 확정</b><small>한국 시간 기준${cnt('check') && s.autoHold ? ' · 확인 필요가 남으면 미뤄요' : ' · 그 전에 직접 확정해도 돼요'}</small></span></div>`
       : `<div class="pr-state">${ic('mono/info')}<span><b>직접 확정해 주세요</b><small>자동 확정이 꺼져 있어요</small></span></div>`;
     return `<div class="phone fg pr-page"><header class="bar-top fg-h pr-top"><a class="icon-btn back" href="#/more" aria-label="뒤로">${ic('glyph/chevron-left')}</a><h1>급여</h1>
-        <div class="step-pill"><button data-pr="mon" data-v="-1" aria-label="이전 달">${ic('glyph/chevron-left')}</button><b class="tnum">${m + 1}월</b><button data-pr="mon" data-v="1" aria-label="다음 달" ${y === 2026 && m >= 11 ? 'disabled' : ''}>${ic('glyph/chevron-right')}</button></div></header>
+        <div class="step-pill"><button data-pr="mon" data-v="-1" aria-label="이전 달">${ic('glyph/chevron-left')}</button><b class="tnum">${m + 1}월</b><button data-pr="mon" data-v="1" aria-label="다음 달" ${y === 2026 && m >= 9 ? 'disabled' : ''}>${ic('glyph/chevron-right')}</button></div></header>
       <div class="body fg-body">
         <div class="gchips">${['', ...MY].map((g) => `<button data-pr="grp" data-v="${g}" aria-pressed="${V.g === g}">${g || '내 그룹 전체'}</button>`).join('')}</div>
         <section class="sum-card pr-sum"><div class="sc-row"><span>${y}년 ${m + 1}월 · ${c ? '확정 지급액' : '예상 지급액'}</span></div>
@@ -95,5 +96,5 @@
   };
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-pr]'); if (b && ACT[b.dataset.pr]) { e.preventDefault(); ACT[b.dataset.pr](b); } });
   if (window.MGR) window.MGR.pages.payroll = page;
-  window.PAYAPP = { status: () => { const c = P.conf(2026, 10); return c ? '11월 확정' : `11월 미확정`; } };
+  window.PAYAPP = { status: () => { const c = P.conf(2026, 8); return c ? '9월 확정' : P.held(2026, 8) ? '9월 확정 미룸' : '9월 미확정'; } };
 })();

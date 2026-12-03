@@ -920,3 +920,13 @@ td.cell:hover .cell-empty { color: var(--grey-400); }
 .pa-next > .ic { font-size: 22px; color: var(--primary); }
 .pa-next small { display: block; font-size: 12px; color: var(--text-sub); } .pa-next b { font-size: 16px; color: var(--primary); }
 @media (max-width: 760px) { .pick.cards.pay-basis { grid-template-columns: 1fr; } .pp-day { grid-template-columns: 1fr auto; } .pp-day > b { grid-column: 1 / -1; } .pp-h { flex-wrap: wrap; } }
+
+/* ───── 2026.12.03 검수: 터치 기기에서 누르는 영역 40px 이상 ───── */
+@media (pointer: coarse) {
+  .link, .back-link, .login-links a, .lang button, .row-between .link, .pay-banner .link { min-height: 40px; display: inline-flex; align-items: center; padding: 0 4px; }
+  .ph .help { width: 40px; height: 40px; }
+  .datenav { height: 44px; } .datenav .icon-btn { width: 40px; height: 40px; }
+  .tag-x { height: 40px; } .tag-x button { width: 32px; height: 32px; }
+  .chip, .tsearch { height: 40px; }
+}
+.pay-banner.warn { background: var(--orange-50); } .pay-banner.warn > .ic { font-size: 24px; } .pay-banner.warn .link { color: var(--orange-500); }

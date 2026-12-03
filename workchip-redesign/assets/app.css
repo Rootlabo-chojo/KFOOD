@@ -990,3 +990,11 @@ body[data-dev="inapp"] .phone { padding-top: 92px; }
 .pd-r em .ic { font-size: 12px; }
 .pr-day:disabled { opacity: 1; cursor: default; }
 .pr-page .gchips button { height: 40px; }
+
+/* ───── 2026.12.03 검수 ───── */
+.ap-sw button { height: 40px; padding: 0 2px; }
+.ins-x { width: 40px; height: 40px; }
+.hc-time small { font-size: 22px; font-weight: 700; color: var(--text-sub); margin-right: 8px; letter-spacing: 0; }
+.pr-state.warn { background: var(--orange-50); } .pr-state.warn > .ic { font-size: 24px; }
+.fbox.mgr a.row { color: inherit; }
+.fbox.mgr .row .txt small { display: block; font-size: 12.5px; color: var(--text-sub); }

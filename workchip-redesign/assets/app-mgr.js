@@ -60,7 +60,7 @@
     const L = list(), c = (k) => L.filter((p) => p.st === k).length;
     const due = L.length - c('off') - c('leave'), inN = c('work') + c('late');
     const issue = L.filter((p) => ['late', 'absent', 'before'].includes(p.st));
-    const d = new Date();
+    const d = A.now();
     return `<div class="phone fg">${A.coTop()}<div class="body fg-body">
       <div class="ov-h"><div><h2>오늘의 개요</h2><span>${A.ko(d)} · ${pad(d.getHours())}:${pad(d.getMinutes())} 기준</span></div></div>
       ${grpChips()}<p class="perm">${ic('mono/info')}내가 승인 권한이 있는 그룹 ${GROUPS.length}곳만 보여요</p>
@@ -73,7 +73,8 @@
       ${issue.length ? `<section class="fbox mgr"><div class="mg-h"><b>지금 확인할 사람</b><span>${issue.length}명</span></div>
         ${issue.map((p) => `<div class="row">${av(p)}<span class="txt"><b>${p.n} <small class="gtag">${p.g}</small></b><small>${p.plan} · ${ST[p.st][0]}${p.inT ? ` ${p.inT}` : ''}</small></span><button class="btn btn-grey btn-sm" data-m="nudge" data-n="${p.n}">${p.st === 'late' ? '확인' : '알림'}</button></div>`).join('')}</section>` : ''}
       <section class="fbox mgr"><div class="mg-h"><b>처리할 일</b><span class="${count() ? 'on' : ''}">${count()}건</span></div>
-        ${[['fix', 'time-edit', '근태 수정 요청', M.fix.length], ['exp', 'ap-pending', '소명', M.exp.length], ['lv', 'calendar-check', '휴가 신청', M.lv.length]].map(([k, i, l, n]) => `<button class="row" data-m="goAp" data-v="${k}">${ic('color/' + i, 'lead')}<span class="txt"><b>${l}</b></span><span class="cnt tnum ${n ? 'on' : ''}">${n}</span>${ic('glyph/chevron-right')}</button>`).join('')}</section>
+        ${[['fix', 'time-edit', '근태 수정 요청', M.fix.length], ['exp', 'ap-pending', '소명', M.exp.length], ['lv', 'calendar-check', '휴가 신청', M.lv.length]].map(([k, i, l, n]) => `<button class="row" data-m="goAp" data-v="${k}">${ic('color/' + i, 'lead')}<span class="txt"><b>${l}</b></span><span class="cnt tnum ${n ? 'on' : ''}">${n}</span>${ic('glyph/chevron-right')}</button>`).join('')}
+        ${window.PAY ? (() => { const c = PAY.conf(2026, 8), h = PAY.held(2026, 8); return `<a class="row" href="#/payroll">${ic('color/nav-payroll', 'lead')}<span class="txt"><b>9월 급여 확정</b><small>${c ? '확정했어요' : h ? '확인 필요가 있어 자동 확정을 미뤘어요' : '정산 대기'}</small></span><span class="cnt tnum ${c ? '' : 'on'}">${c ? 0 : 1}</span>${ic('glyph/chevron-right')}</a>`; })() : ''}</section>
       <section class="fbox mgr">
         <div class="mg-h"><b>그룹별 출근</b><span>오늘</span></div>
         ${GROUPS.map((g) => { const G = PEOPLE.filter((p) => p.g === g), dd = G.filter((p) => !['off', 'leave'].includes(p.st)).length, ii = G.filter((p) => ['work', 'late'].includes(p.st)).length; return `<button class="gbar" data-m="grp" data-v="${g}"><span>${g}</span><i><b style="width:${dd ? (ii / dd) * 100 : 0}%"></b></i><em class="tnum">${ii}/${dd}</em></button>`; }).join('')}

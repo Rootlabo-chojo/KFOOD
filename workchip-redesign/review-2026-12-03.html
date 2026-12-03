@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>워크칩 UI/UX 검수 · 2026.12.03</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Pretendard Variable", Pretendard, sans-serif; color: #333D4B; background: #E5E8EB; word-break: keep-all; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 297mm; height: 210mm; padding: 13mm 15mm 11mm; background: #fff; margin: 0 auto 8mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+@media print { body { background: #fff; } .page { margin: 0; } }
+.eb { font-size: 9.5pt; font-weight: 700; color: #0A65E8; margin-bottom: 1.5mm; }
+h1 { margin: 0 0 1.5mm; font-size: 19pt; line-height: 1.3; color: #191F28; letter-spacing: -0.03em; }
+.d { margin: 0 0 5mm; font-size: 10pt; color: #6B7684; }
+h2 { margin: 0 0 2.5mm; font-size: 11.5pt; color: #191F28; }
+.foot { position: absolute; left: 15mm; right: 15mm; bottom: 5.5mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: #B0B8C1; }
+.g { display: grid; gap: 6mm; align-items: start; }
+figure { margin: 0; } figcaption { font-size: 8.5pt; font-weight: 700; color: #6B7684; margin-bottom: 1.2mm; } figcaption.new { color: #0A65E8; }
+figure img { display: block; width: 100%; border-radius: 2.5mm; border: .3mm solid #E5E8EB; }
+img.mob { width: auto; height: 112mm; } img.cap { width: auto; max-width: 100%; max-height: 138mm; margin: 0 auto; } img.mob.s { height: 92mm; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+th { text-align: left; font-size: 8pt; color: #8B95A1; font-weight: 600; padding: 1.8mm 2.5mm; background: #F9FAFB; }
+td { padding: 1.9mm 2.5mm; border-top: .3mm solid #F2F4F6; vertical-align: top; line-height: 1.45; }
+td:first-child { font-weight: 600; color: #191F28; white-space: nowrap; }
+.ok { color: #0F9D6B; font-weight: 700; } .fx { color: #0A65E8; font-weight: 700; } .wn { color: #E08F00; font-weight: 700; }
+ol.c { margin: 0; padding: 0; list-style: none; counter-reset: c; font-size: 9pt; line-height: 1.5; }
+ol.c li { counter-increment: c; position: relative; padding: 0 0 2.2mm 6.5mm; }
+ol.c li::before { content: counter(c); position: absolute; left: 0; top: .4mm; width: 4.4mm; height: 4.4mm; border-radius: 50%; background: #0A65E8; color: #fff; font-size: 7.3pt; font-weight: 700; display: grid; place-items: center; }
+ol.c b { color: #191F28; }
+.note { margin-top: auto; padding: 3mm 4.5mm; border-radius: 2.5mm; background: #F2F4F6; font-size: 8.6pt; color: #4E5968; line-height: 1.5; }
+.cover { justify-content: center; padding-left: 26mm; }
+.cover h1 { font-size: 32pt; margin-bottom: 4mm; } .cover p { font-size: 12.5pt; color: #6B7684; margin: 0; }
+.meta { margin-top: 12mm; display: grid; grid-template-columns: 34mm 1fr; row-gap: 2.4mm; font-size: 10.5pt; }
+.meta span:nth-child(odd) { color: #8B95A1; } .meta span:nth-child(even) { color: #191F28; font-weight: 600; }
+.kp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-bottom: 5mm; }
+.kp div { padding: 4mm; border-radius: 3mm; background: #F9FAFB; } .kp span { display: block; font-size: 8.5pt; color: #6B7684; } .kp b { font-size: 18pt; color: #191F28; } .kp b.b { color: #0A65E8; }
+.ico { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+.ico div { display: flex; flex-direction: column; align-items: center; gap: 1.5mm; padding: 4mm; border-radius: 3mm; background: #F9FAFB; font-size: 8pt; color: #4E5968; text-align: center; }
+.ico div.dk { background: #17191C; color: #C9D2DE; }
+.ico svg { width: 15mm; height: 15mm; }
+.vb { display: inline-block; font-size: 7.5pt; font-weight: 700; padding: .3mm 1.8mm; border-radius: 1.2mm; background: #EAF2FE; color: #0A65E8; }
+</style></head><body><div id="doc"></div>
+<script src="assets/icons/workchip-icons.js"></script><script src="assets/icons/icons-extra.js"></script>
+<script>
+const R = 'assets/review/2026-12-03/';
+let n = 0; const foot = (t) => `<div class="foot"><span>워크칩 UI/UX 검수 · 2026.12.03 · ${t}</span><span>${++n}</span></div>`;
+const fig = (src, cap, cls = '', nw = true) => `<figure><figcaption class="${nw ? 'new' : ''}">${cap}</figcaption><img class="${cls}" src="${R + src}"></figure>`;
+const P = [];
+P.push(`<section class="page cover"><div class="eb">UI/UX 검수 · 변경점</div><h1>사업자 대시보드 · 직원 앱<br>모바일 · PC 검수</h1><p>지금 디자인은 유지하고, 화면끼리 맞지 않던 곳 · 아이콘 · 누르는 영역을 손봤어요.</p>
+  <div class="meta"><span>검수일</span><span>2026년 12월 3일 <span class="vb">2026-12-03 검수</span></span><span>대상</span><span>/admin (사업자 대시보드) · /app (직원 · 매니저)</span><span>환경</span><span>PC 1440 · 태블릿 900 · 모바일 390 · 360 (Chromium, 터치 에뮬레이션)</span><span>범위</span><span>화면 상태 90개 (대시보드 42 · 직원 앱 27 · 매니저 앱 21)</span><span>이전 문서</span><span>누적 변경점 PDF (~2026.11.13) · 급여 변경점 PDF (2026.12.03)</span></div></section>`);
+P.push(`<section class="page"><div class="eb">1 · 검수 방법과 결과</div><h1>자동 검사 7가지 + 눈으로 보는 검토</h1><p class="d">모든 화면을 4가지 폭으로 열어 같은 규칙으로 검사하고, 캡처를 나란히 놓고 화면끼리 맞는지 봤어요.</p>
+  <div class="kp"><div><span>검사한 화면 상태</span><b>90</b></div><div><span>콘솔 오류</span><b>0</b></div><div><span>작은 터치 영역</span><b class="b">55 → 4</b></div><div><span>눈으로 찾은 불일치</span><b class="b">5건 수정</b></div></div>
+  <table><tr><th>검사</th><th>기준</th><th>검수 전</th><th>검수 후</th><th>메모</th></tr>
+  <tr><td>가로 넘침</td><td>페이지가 화면 폭보다 넓지 않기</td><td class="ok">0</td><td class="ok">0</td><td>표 · 근무표는 카드 안에서만 옆으로 넘김</td></tr>
+  <tr><td>아이콘 빠짐</td><td>아이콘 자리에 그림이 있기</td><td class="ok">0</td><td class="ok">0</td><td>새 아이콘 2개는 공용 파일로 정리 (3장)</td></tr>
+  <tr><td>이미지 깨짐</td><td>모든 이미지 로딩</td><td class="ok">0</td><td class="ok">0</td><td>캐릭터 · 로고 · QR</td></tr>
+  <tr><td>글자 잘림</td><td>말줄임 없이 잘리는 글자</td><td class="ok">0</td><td class="ok">0</td><td>긴 이름 · 금액은 말줄임 또는 고정 폭</td></tr>
+  <tr><td>화면 밖 글자</td><td>오른쪽으로 삐져나가는 요소</td><td class="ok">0</td><td class="ok">0</td><td>—</td></tr>
+  <tr><td>영문 표기</td><td>본문에 "Workchip" 없음 (로고 제외)</td><td class="ok">0</td><td class="ok">0</td><td>워크칩 · 로고는 심볼 + workchip</td></tr>
+  <tr><td>터치 영역</td><td>모바일에서 버튼 높이 32px 이상 (권장 40px)</td><td class="wn">55</td><td class="fx">4</td><td>남은 4개는 시안 확인용 "시안 · 기기" 버튼 (실서비스엔 없음)</td></tr></table>
+  ${foot('방법 · 결과')}</section>`);
+P.push(`<section class="page"><div class="eb">2 · 수정 ① 화면끼리 날짜가 안 맞던 것</div><h1>예시 기준일을 한 날로 맞춤</h1>
+  <div class="g" style="grid-template-columns:auto auto auto auto 1fr">${fig('b-app-390-home.jpg', '전 · 홈 12월 3일', 'mob s', false)}${fig('b-app-390-schedule.jpg', '전 · 스케줄 오늘 10월 27일', 'mob s', false)}${fig('app-home.jpg', '후 · 홈 10월 27일 · 오전 8:45', 'mob s')}${fig('mgr-payroll-held.jpg', '후 · 급여 9월분', 'mob s')}
+  <ol class="c"><li><b>문제</b> — 홈 · 로그인은 오늘 날짜(12월 3일)를, 스케줄 · 근태 · 휴가는 예시 날짜(10월 27일)를, 급여는 11월을 보여 줘서 한 사람의 하루가 맞지 않았어요</li>
+    <li><b>수정</b> — 시안 전체 예시 기준일을 <b>2026년 10월 27일</b>로 통일. 시계는 지금 시각 그대로 흐르고 날짜만 기준일</li>
+    <li><b>급여</b> — 정산 대상을 9월분으로, 8월은 9월 5일 00:01 자동 확정됨. 9월분은 10월 5일에 자동 확정됐어야 하지만 확인 필요가 있어 <b>미뤄진 상태</b>로 보여 줌 (4장)</li>
+    <li><b>실서비스</b> — 모두 실제 오늘 날짜를 쓰면 되고, 이 항목은 시안 데이터만의 수정이에요</li></ol></div>
+  ${foot('날짜 싱크')}</section>`);
+P.push(`<section class="page"><div class="eb">3 · 수정 ② 급여가 다른 화면과 이어지지 않던 것</div><h1>처리할 일 · 자동 확정 미룸 상태 추가</h1>
+  <div class="g" style="grid-template-columns:1.25fr auto auto">${fig('admin-payroll-held.jpg', '대시보드 · 급여 · 자동 확정을 미뤘어요')}${fig('mgr-home-todo.jpg', '매니저 홈 · 처리할 일에 9월 급여 확정', 'mob s')}${fig('mgr-payroll-held.jpg', '매니저 · 급여 · 미룸 안내', 'mob s')}</div>
+  <ol class="c" style="margin-top:4mm;columns:2;column-gap:10mm"><li><b>처리할 일 연동</b> — 대시보드 홈 · 매니저 앱 홈 "처리할 일"에 <b>9월 급여 확정</b> 줄 추가 (누르면 급여 월별 정산). 확정하면 0으로</li>
+    <li><b>새 상태 · 자동 확정 미룸</b> — 자동 확정 날짜가 지났는데 확인 필요가 남아 미뤄진 달: 주황 띠 "10월 5일 (월) 00:01 자동 확정을 미뤘어요 · 확인 필요 N건" + "확인 필요 보기"</li>
+    <li><b>매니저가 못 보는 그룹</b> — 자동 확정은 회사 전체 기준이라, 내 그룹엔 문제가 없어도 미뤄질 수 있어요. 그땐 "다른 그룹에 확인 필요 N명이 있어요 · 관리자가 고치면 다음 날 00:01에 다시 확정"</li>
+    <li><b>전체 메뉴</b> — 급여 줄 오른쪽 상태가 "9월 확정 미룸 / 미확정 / 확정"으로 같이 바뀜</li></ol>
+  ${foot('급여 연동')}</section>`);
+P.push(`<section class="page"><div class="eb">4 · 수정 ③ 아이콘</div><h1>뜻이 겹치던 아이콘 정리 · 새 아이콘 2개</h1>
+  <div class="g" style="grid-template-columns:1fr auto auto"><div>
+    <div class="ico" id="ico"></div>
+    <table style="margin-top:5mm"><tr><th>위치</th><th>전</th><th>후</th><th>이유</th></tr>
+      <tr><td>앱 › 전체 › 앱 버전</td><td>add-home (홈 화면에 추가와 같은 그림)</td><td class="fx">app-version (새로 그림)</td><td>바로 위 "홈 화면에 추가"와 같은 아이콘이라 헷갈림</td></tr>
+      <tr><td>대시보드 · 앱 › 급여</td><td>급여 화면 코드 안에서만 정의</td><td class="fx">nav-payroll → 공용 icons-extra.js</td><td>사이드바 · 처리할 일 · 앱 메뉴 어디서든 같은 그림, 파일로 받을 수 있게</td></tr>
+      <tr><td>규칙</td><td colspan="3">v2 세트와 같은 문법: 24px 격자 · 진한/기본/옅은 3단계 면 · 흰 디테일 · 강조 배지 1개 · 라이트/다크 2벌</td></tr></table></div>
+    ${fig('b-app-390-more.jpg', '전 · 앱 버전 = 홈 화면 아이콘', 'mob s', false)}${fig('app-more-version.jpg', '후 · 앱 버전 새 아이콘', 'mob s')}</div>
+  ${foot('아이콘')}</section>`);
+P.push(`<section class="page"><div class="eb">5 · 수정 ④ 시계 표기 · 터치 영역</div><h1>같은 시각은 같은 모양으로 · 손가락 크기에 맞게</h1>
+  <div class="g" style="grid-template-columns:1fr 1fr"><div><h2>시계 표기</h2><table><tr><th>화면</th><th>전</th><th>후</th></tr>
+    <tr><td>직원 앱 로그인</td><td>오전 8:45</td><td>오전 8:45</td></tr><tr><td>직원 앱 홈</td><td class="wn">08:45 (24시간)</td><td class="fx">오전 8:45</td></tr><tr><td>매니저 홈 내 출근</td><td>10:00–19:00</td><td>그대로 (근무 시간 범위는 24시간 표기 유지)</td></tr></table>
+    <p class="note" style="margin-top:3mm">규칙: 지금 시각은 "오전/오후 h:mm", 근무 시간 · 기록은 "HH:mm–HH:mm"</p></div>
+    <div><h2>터치 영역 (모바일 · 태블릿 터치에서만 적용, PC 화면은 그대로)</h2><table><tr><th>요소</th><th>전</th><th>후</th></tr>
+      <tr><td>글자 링크 (비밀번호 찾기 · 회사 만들기 · 월간 집계 · 캘린더 · 설정 …)</td><td class="wn">21px</td><td class="fx">40px</td></tr>
+      <tr><td>도움말 ? · 날짜 ‹ ›</td><td class="wn">28px</td><td class="fx">40px</td></tr>
+      <tr><td>한국어 / English</td><td class="wn">28px</td><td class="fx">40px</td></tr>
+      <tr><td>직무 태그 삭제 ×</td><td class="wn">22px</td><td class="fx">32px (태그 40px)</td></tr>
+      <tr><td>필터 칩 · 검색 (대시보드 모바일)</td><td>36px</td><td class="fx">40px</td></tr>
+      <tr><td>앱 · 승인 대기/처리함</td><td class="wn">25px</td><td class="fx">40px</td></tr>
+      <tr><td>앱 · 설치 띠 닫기 ×</td><td class="wn">28px</td><td class="fx">40px</td></tr></table></div></div>
+  <div class="g" style="grid-template-columns:auto auto auto auto;margin-top:4mm">${fig('b-mgr-390-approve.jpg', '전 · 승인 대기/처리함', 'mob s', false)}${fig('a-mgr-390-approve.jpg', '후', 'mob s')}${fig('admin-mob-att.jpg', '대시보드 모바일 · 출퇴근', 'mob s')}${fig('admin-mob-company.jpg', '대시보드 모바일 · 직무 태그', 'mob s')}</div>
+  ${foot('시계 · 터치')}</section>`);
+P.push(`<section class="page"><div class="eb">6 · 모바일 검수 · 직원 앱 (390 × 844)</div><h1>직원 앱 8개 화면</h1>${fig('grid-app.jpg', '처음 화면 · 로그인 · 홈 · 스케줄 · 근태 · 휴가 · 전체 · 알림')}
+  <div class="g" style="grid-template-columns:1fr 1fr;margin-top:4mm"><ol class="c"><li><b>통과</b> — 가로 넘침 0 · 글자 잘림 0 · 탭바 고정 · 안전 영역 · 캐릭터 그림자 · 시계 콜론 색</li><li><b>360px</b> — 같은 4개 화면 검사 통과 (다음 장)</li></ol>
+  <ol class="c" start="3"><li><b>PC로 연 직원 앱</b> — 폰 화면 + 오른쪽 설치 안내 카드, 탭바 · 시트가 폰 폭에 붙음</li><li><b>남은 것</b> — "시안 · 기기" 버튼 30px (시안 확인용, 실서비스 제외)</li></ol></div>
+  ${foot('직원 앱')}</section>`);
+P.push(`<section class="page"><div class="eb">7 · 모바일 검수 · 매니저 앱 · 360px</div><h1>매니저 6개 화면 · 좁은 화면</h1>${fig('grid-mgr.jpg', '매니저 · 홈(오늘의 개요) · 스케줄 · 팀 근태 · 승인 · 급여 · 전체 (390)', 'cap')}
+  <div class="g" style="grid-template-columns:1fr 1.4fr;margin-top:4mm">${fig('grid-360.jpg', '직원 앱 360 × 780 · 홈 · 스케줄 · 근태 · 휴가')}
+  <ol class="c"><li><b>주간 근무표</b> — 360px에서도 가로 스크롤 없이 7일 (칸 글자 한 줄 고정)</li><li><b>급여</b> — 금액 · 배지 고정 폭, 이름 말줄임, 아래 확정 버튼이 목록을 가리지 않음</li><li><b>팀 근태 칩</b> — 옆으로 넘기는 칩 줄 (넘침은 칩 줄 안에서만)</li><li><b>그룹 칩</b> — 40px</li></ol></div>
+  ${foot('매니저 · 360')}</section>`);
+P.push(`<section class="page"><div class="eb">8 · PC 검수 · 사업자 대시보드 (1440 × 900)</div><h1>대시보드 13개 화면</h1>${fig('grid-admin.jpg', '로그인 · 회사 만들기 · 홈 · 출퇴근 · 스케줄 · 휴가 · 급여 · 구성원 · 그룹 · 근무지 · 근무 정책 · 회사 정보 · QR 스티커', 'cap')}
+  <p class="note">PC · 태블릿(900, 사이드바 접힘) · 모바일(390) 모두 같은 검사 통과. 모바일 대시보드는 표 · 근무표를 카드 안에서 옆으로 넘기는 방식이라 휴대폰에서는 매니저 앱 사용을 권해요.</p>
+  ${foot('대시보드 PC')}</section>`);
+P.push(`<section class="page"><div class="eb">9 · 남은 제안 · 업데이트 기록 · 파일</div><h1>다음에 정하면 좋은 것</h1>
+  <div class="g" style="grid-template-columns:1fr 1fr"><div><h2>제안 (이번엔 바꾸지 않음)</h2><table><tr><th>항목</th><th>내용</th></tr>
+    <tr><td>휴가 탭 아이콘</td><td>Figma는 해(sun), 시안은 아이콘 가이드대로 우산 — 디자이너 확인</td></tr>
+    <tr><td>대시보드 모바일</td><td>표 화면이 많아 휴대폰 사용은 매니저 앱으로 안내하는 배너 (제안)</td></tr>
+    <tr><td>급여 목록</td><td>30명 이상일 때 이름 검색 · 금액순 정렬</td></tr>
+    <tr><td>매니저 확정 범위</td><td>그룹별 확정 / 확정 요청 정책 결정 필요 (급여 PDF 7장)</td></tr>
+    <tr><td>휴가 유형</td><td>회사별 설정 유형으로 연결, "병자(반차)" → "병가 반차" 표기 확인</td></tr></table></div>
+  <div><h2>업데이트 기록</h2><table><tr><th>날짜</th><th>내용</th><th>문서</th></tr>
+    <tr><td>2026.10.27</td><td>1차 리디자인 · 피드백 반영 v2–v9</td><td>누적 변경점 PDF</td></tr>
+    <tr><td>2026.11.13</td><td>QR 스티커 신청 · 결제 · 가로형</td><td>누적 변경점 PDF (X7)</td></tr>
+    <tr><td>2026.11.18</td><td>직원 앱 휴가 신청 2단계 · 첨부 파일</td><td>이 문서 (아래 참고)</td></tr>
+    <tr><td>2026.12.03</td><td>급여 자동 확정 · 매니저 앱 급여</td><td>급여 변경점 PDF</td></tr>
+    <tr><td>2026.12.03</td><td>UI/UX 검수 · 이 문서 · 파일 묶음</td><td>UI/UX 검수 PDF</td></tr></table>
+    <p class="note" style="margin-top:3mm">2026.11.18 휴가 신청: 1/2 유형 카드 7종 · 달력 기간 선택 · 남는 연차 → 2/2 사유(선택) · 첨부(선택, 사진·PDF 10MB · 최대 3개) · 확인. 파일은 "받을 파일" 묶음에 포함돼 있어요.</p></div></div>
+  ${foot('제안 · 기록')}</section>`);
+document.getElementById('doc').innerHTML = P.join('');
+const ic = (k, dark) => (dark ? WC_ICONS.dark : WC_ICONS.light)[k];
+document.getElementById('ico').innerHTML = [['nav-payroll', '급여 · nav-payroll', 0], ['nav-payroll', '다크', 1], ['app-version', '앱 버전 · app-version', 0], ['app-version', '다크', 1]].map(([k, l, d]) => `<div class="${d ? 'dk' : ''}">${ic(k, d)}<span>${l}</span></div>`).join('');
+</script></body></html>
