@@ -873,3 +873,50 @@ td.cell:hover .cell-empty { color: var(--grey-400); }
 .stk-ori button[aria-pressed="true"] .ori { box-shadow: 0 0 0 1.5px var(--primary) inset; background: var(--primary-weak); }
 @media (max-width: 760px) { .pick.cards.stk-ori { grid-template-columns: 1fr; } }
 .stk.land.guide .stk-badge { margin-top: calc(64 * var(--u)); }
+
+/* ───── 급여 ───── */
+.ph h1 .beta { font-style: normal; font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-weak); padding: 2px 8px; border-radius: 6px; margin-left: 2px; }
+.pay-grp .select select { height: 36px; border-radius: 10px; background: var(--surface); font-size: 14px; min-width: 128px; }
+.pay-banner { display: flex; align-items: center; gap: 12px; padding: 14px 18px; margin-bottom: 16px; border-radius: var(--r-lg); background: var(--primary-weak); }
+.pay-banner > .ic { font-size: 22px; color: var(--primary); flex: none; }
+.pay-banner.ok { background: var(--green-50); } .pay-banner.ok > .ic { font-size: 26px; }
+.pay-banner.off { background: var(--grey-100); } .pay-banner.off > .ic { color: var(--text-sub); }
+.pay-banner > div { flex: 1; min-width: 0; }
+.pay-banner b { display: block; font-size: 15px; color: var(--text-strong); }
+.pay-banner small { font-size: 13px; color: var(--text-sub); } .pay-banner small em { font-style: normal; color: var(--orange-500); font-weight: 600; }
+.pay-banner .link { color: var(--primary); font-weight: 600; }
+.pay-kpis { margin-bottom: 16px; } .kpi b.blue, .blue { color: var(--primary) !important; }
+.pp-h { display: flex; align-items: center; gap: 10px; }
+.pp-h .person { flex: 1; }
+.pp-wage { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px; border-radius: 10px; box-shadow: 0 0 0 1px var(--line) inset; font-size: 14px; color: var(--text-sub); }
+.pp-wage input { width: 80px; border: 0; outline: 0; background: none; text-align: right; font-size: 15px; font-weight: 600; color: var(--text-strong); }
+.pp-wage em { font-style: normal; }
+.pp-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: var(--r-lg); background: var(--grey-50); }
+.pp-stats > div { padding: 14px 16px; } .pp-stats > div + div { border-left: 1px solid var(--line-weak); }
+.pp-stats span { display: block; font-size: 13px; color: var(--text-sub); } .pp-stats b { font-size: 18px; color: var(--text-strong); }
+.pp-days { display: flex; flex-direction: column; }
+.pp-day { display: grid; grid-template-columns: 110px 1fr auto; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line-weak); }
+.pp-day:first-child { border-top: 0; }
+.pp-day.warn { background: linear-gradient(90deg, var(--orange-50), transparent 60%); }
+.pp-day > b { font-size: 15px; color: var(--text-strong); }
+.pp-day > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pp-day small { font-size: 12px; color: var(--text-weak); } .pp-day small.ovr { color: var(--primary); font-weight: 600; }
+.pp-day em { font-style: normal; font-size: 15px; color: var(--text); } .pp-day i.err { font-style: normal; color: var(--red-500); font-weight: 600; }
+.pp-day .r { align-items: flex-end; text-align: right; } .pp-day .r b { font-size: 15px; color: var(--text-strong); }
+.pp-day .link { font-size: 13px; color: var(--primary); font-weight: 600; margin-top: 2px; }
+.pay-set { max-width: 760px; }
+.pick.cards.pay-basis { grid-template-columns: 1fr 1fr; margin-bottom: 4px; }
+.pay-basis button { align-items: flex-start !important; text-align: left; padding: 16px !important; min-height: 76px !important; }
+.pay-basis b { display: block; font-size: 15px; color: var(--text-strong); } .pay-basis small { font-size: 13px; font-weight: 400; color: var(--text-sub); }
+#psPv { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; } #psPv b { font-size: 15px; color: var(--text-strong); }
+.pay-auto { box-shadow: 0 0 0 2px var(--primary) inset; }
+.card-h h2 .new { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: var(--primary); padding: 2px 7px; border-radius: 6px; }
+.pa-body { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.pa-when { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 16px; border-radius: var(--r-lg); background: var(--grey-50); font-size: 16px; color: var(--text); }
+.pa-when .select { width: 120px; } .pa-when .select select { height: 44px; font-weight: 700; background: var(--surface); box-shadow: 0 0 0 1px var(--line) inset; }
+.pa-when b { color: var(--text-strong); }
+.pa-tz { margin: -4px 0 0; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-sub); }
+.pa-next { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--primary-weak); }
+.pa-next > .ic { font-size: 22px; color: var(--primary); }
+.pa-next small { display: block; font-size: 12px; color: var(--text-sub); } .pa-next b { font-size: 16px; color: var(--primary); }
+@media (max-width: 760px) { .pick.cards.pay-basis { grid-template-columns: 1fr; } .pp-day { grid-template-columns: 1fr auto; } .pp-day > b { grid-column: 1 / -1; } .pp-h { flex-wrap: wrap; } }

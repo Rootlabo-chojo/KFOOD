@@ -403,7 +403,7 @@
       <section class="card list">
         ${r('noti-bell', '받은 알림', '', 'noti')}${r('gps', '내 근무지', '본사', 'workplace')}${r('device-check', '내 기기', 'iPhone 15', 'device')}${r('add-home', '홈 화면에 추가', '', 'addHome')}
       </section>
-      ${S.role === 'mgr' ? `<p class="list-h">매니저 메뉴</p><section class="card list">${r('nav-members', '우리 팀 현황', '5명', 'team')}${r('calendar-check', '승인할 일', `${S.mgr.leave.length + S.mgr.req.length + S.mgr.dev.length}건`, 'approveAll')}${r('nav-schedules', '팀 근무표', '', 'teamSched')}</section>` : ''}
+      ${S.role === 'mgr' ? `<p class="list-h">매니저 메뉴</p><section class="card list">${r('nav-members', '우리 팀 현황', '5명', 'team')}${r('calendar-check', '승인할 일', `${S.mgr.leave.length + S.mgr.req.length + S.mgr.dev.length}건`, 'approveAll')}${r('nav-schedules', '팀 근무표', '', 'teamSched')}${r('nav-payroll', '급여 · 월별 정산', window.PAYAPP ? window.PAYAPP.status() : '', 'payroll')}</section>` : ''}
       <section class="card list">
         ${r('login-info', '로그인 정보', '', 'loginInfo')}${r('biz-dashboard', '사업자 대시보드', '', 'admin')}${r('qr', 'QR 스티커 신청', '대시보드에서', 'sticker')}${r('logout', '로그아웃', '', 'logout')}
       </section>
@@ -440,6 +440,7 @@
     mstep: (b) => { S.month = Math.min(10, Math.max(7, S.month + +b.dataset.d)); route(); },
     ystep: (b) => { S.year = Math.min(2026, Math.max(2025, (S.year || 2026) + +b.dataset.d)); toast(S.year === 2025 ? '2025년은 부여 15일 · 사용 15일이에요 (시안은 같은 화면)' : '2026년'); route(); },
     noop: () => {},
+    payroll: () => (location.hash = '#/payroll'),
     sticker: () => { const sh = info(null, `<div class="sheet-qr">${charImg('working', 'float sm')}<h3>QR 스티커는 사업자 대시보드에서 신청해요</h3><p>버전 · 수량 · 매장 로고를 고르고 결제까지<br>PC 웹 대시보드에서 한 번에 할 수 있어요.</p><div class="pr"><span>QR 5,000원</span><span>NFC + QR 10,000원</span><span>배송비 3,000원</span></div></div>
       ${ui.field('대시보드 주소', '<div class="copy-in"><input class="input sm" readonly value="admin.workchip.co.kr/sticker"><button type="button" class="btn btn-grey btn-sm" id="cp">복사</button></div>', 'PC에서 열거나 링크를 나에게 보내 두세요')}`,
       '<button class="btn btn-grey btn-lg" id="sm">링크 나에게 보내기</button><button class="btn btn-primary btn-lg" id="go">대시보드 열기</button>');
@@ -559,7 +560,7 @@
     document.body.dataset.screen = r;
     app.innerHTML = (MP[r] || PAGES[r])();
     bindControls(app);
-    document.title = `${([...TABS, ...MTABS].find((t) => t[0] === r) || [, '알림'])[1]} · 워크칩`;
+    document.title = `${([...TABS, ...MTABS].find((t) => t[0] === r) || [, r === 'payroll' ? '급여' : '알림'])[1]} · 워크칩`;
     if (MP[r]) window.MGR.after?.[r]?.(app);
     window.dispatchEvent(new CustomEvent('routed', { detail: r }));
     window.scrollTo(0, 0);

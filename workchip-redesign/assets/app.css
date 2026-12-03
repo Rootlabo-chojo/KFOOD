@@ -940,3 +940,53 @@ body[data-dev="inapp"] .phone { padding-top: 92px; }
 .lv-foot .btn { flex: none; height: 56px; }
 .lv-btns .btn { flex: none; }
 .field-label .opt { margin-left: 4px; font-weight: 400; color: var(--text-weak); font-size: 13px; }
+
+/* ───── 매니저 · 급여 ───── */
+.pr-top { gap: 4px; padding-left: 8px; }
+.pr-top h1 { flex: 1; margin-left: 2px; }
+.pr-page .fg-body { padding-bottom: 168px; }
+.pr-sum .big { font-size: 44px; }
+.pr-sum .sc-row { flex-direction: column; }
+.pr-state { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px; background: #fff; }
+.pr-state > .ic { font-size: 22px; color: var(--primary); flex: none; }
+.pr-state.ok { background: var(--green-50); } .pr-state.ok > .ic { font-size: 26px; }
+.pr-state b { display: block; font-size: 15px; color: var(--text-strong); }
+.pr-state small { font-size: 13px; color: var(--text-sub); }
+.pr-row { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px 0; border-bottom: 1px solid #EEF1F5; text-align: left; }
+.pr-row:last-child { border-bottom: 0; }
+.pr-row .avatar { width: 40px; height: 40px; flex: none; }
+.pr-t { flex: 1; min-width: 0; }
+.pr-t b { display: block; font-size: 15px; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-t > small { display: block; font-size: 12.5px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-r { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+.pr-r b { font-size: 15px; color: var(--text-strong); }
+.pr-r .badge { font-style: normal; height: 22px; font-size: 12px; }
+.pr-note { margin: 0 4px; font-size: 12px; color: var(--text-weak); line-height: 1.5; }
+.pr-cta { position: fixed; z-index: 9; left: 50%; transform: translateX(-50%); bottom: calc(62px + env(safe-area-inset-bottom)); width: 100%; max-width: 430px; padding: 12px 16px; background: linear-gradient(transparent, #F1F4F9 30%); }
+.pr-cta .btn:disabled { background: #A9C9F7; opacity: 1; color: #fff; }
+@media (min-width: 900px) { body[data-dev="pc"] .pr-cta { left: calc(50% - 170px); } }
+.pr-sheet .layer-b { gap: 14px; }
+.pr-wage { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 6px 0 16px; border-radius: 14px; background: var(--grey-100); font-size: 14px; color: var(--text-sub); }
+.pr-wage input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; text-align: right; font-size: 17px; font-weight: 700; color: var(--text-strong); }
+.pr-wage em { font-style: normal; } .pr-wage .btn { height: 40px; }
+.pr-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 16px; background: var(--grey-50); text-align: center; }
+.pr-stats > div { padding: 12px 4px; } .pr-stats > div + div { border-left: 1px solid var(--line-weak); }
+.pr-stats span { display: block; font-size: 12px; color: var(--text-sub); } .pr-stats b { font-size: 16px; color: var(--text-strong); }
+.pr-sheet .chips { border: 0; padding: 0; }
+.pr-days { display: flex; flex-direction: column; margin-top: -4px; }
+.pr-day { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 0; border-top: 1px solid #EEF1F5; text-align: left; }
+.pr-day:first-child { border-top: 0; }
+.pr-day.warn .pd-d { background: var(--orange-50); color: var(--orange-500); }
+.pd-d { width: 44px; height: 46px; border-radius: 13px; background: var(--grey-50); display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; }
+.pd-d b { font-size: 17px; line-height: 1.1; color: inherit; } .pd-d small { font-size: 11px; }
+.pr-day:not(.warn) .pd-d b { color: var(--text-strong); } .pr-day:not(.warn) .pd-d small { color: var(--text-sub); }
+.pd-t { flex: 1; min-width: 0; }
+.pd-t b { display: block; font-size: 15px; color: var(--text-strong); } .pd-t b i { font-style: normal; color: var(--red-500); }
+.pd-t small { display: block; font-size: 12px; color: var(--text-weak); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pd-t .ovr { color: var(--primary); font-weight: 600; }
+.pd-r { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; }
+.pd-r b { font-size: 15px; color: var(--text-strong); }
+.pd-r em { font-style: normal; display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; color: var(--primary); }
+.pd-r em .ic { font-size: 12px; }
+.pr-day:disabled { opacity: 1; cursor: default; }
+.pr-page .gchips button { height: 40px; }
